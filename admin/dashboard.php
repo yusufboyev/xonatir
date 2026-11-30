@@ -47,7 +47,7 @@ unset($_SESSION['flash']);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin panel</title>
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/theme.css?v=2">
 </head>
 
 <body class="admin-body">

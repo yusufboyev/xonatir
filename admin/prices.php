@@ -34,7 +34,7 @@ usort($products, function ($a, $b) { return strcmp(product_title($a), product_ti
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Narxlar (1 ml bo'yicha)</title>
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/theme.css?v=2">
 </head>
 <body class="admin-body">
 <header class="admin-header">
