@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#271812">
+  <meta name="description" content="Smash Burger taomi haqida ma’lumot va narx.">
+  <title>Taom — Smash Burger</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu.js" defer></script>
+  <script src="dish.js" defer></script>
+</head>
+<body class="dish-page-body">
+  <main class="dish-detail" id="dish-detail" hidden>
+    <div class="detail-topline">
+      <a class="back-link" href="index.html">← Menyuga qaytish</a>
+      <span class="detail-brand">SMASH BURGER</span>
+    </div>
+    <header class="detail-heading">
+      <p class="eyebrow" id="dish-category"></p>
+      <h1 id="dish-name"></h1>
+      <p class="detail-description" id="dish-description"></p>
+      <strong class="detail-price" id="dish-price"></strong>
+    </header>
+    <section class="table-stage detail-table-stage" id="table-stage" role="region" aria-label="Tanlangan taom stol ustida">
+      <div class="table-surface" aria-hidden="true"></div>
+      <div class="table-glow" aria-hidden="true"></div>
+      <div class="table-dish" id="table-dish">
+        <div class="plate">
+          <img class="table-image" id="table-image" alt="">
+        </div>
+      </div>
+      <p class="visually-hidden" id="table-status" aria-live="polite"></p>
+      <span class="table-spark table-spark-one" aria-hidden="true">✦</span>
+      <span class="table-spark table-spark-two" aria-hidden="true">✳</span>
+    </section>
+  </main>
+  <main class="dish-not-found" id="dish-not-found" hidden>
+    <p class="eyebrow">SMASH BURGER</p>
+    <h1>Taom topilmadi</h1>
+    <a class="back-link" href="index.html">← Menyuga qaytish</a>
+  </main>
+</body>
+</html>

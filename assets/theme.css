@@ -1,0 +1,31 @@
+/* ===== Xon Atir mavzusi: tungi ko'k, oq va oltin ===== */
+:root{--navy:#020d25;--bg:#020d25;--bg2:#081832;--card:#0b1c38;--orange:#caa45c;--yellow:#f3ead9;--cream:#f5f3ee;--muted:#9fb0c9;--border:#1d3150;
+ --fire:linear-gradient(90deg,#8a6a24,#caa45c,#f0d998,#caa45c,#8a6a24)}
+body,body.admin-body{background:var(--bg)}
+.site-header,.admin-header{background:var(--bg)}
+.login-wrap{background:radial-gradient(ellipse at top,rgba(202,164,92,.1),transparent 60%)}
+.admin-table tbody tr:hover td{background:rgba(202,164,92,.06)}
+.hero2{background:var(--bg)}
+.hero2::after{background:none;animation:none}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.3px}
+.logo{display:flex;align-items:center}
+.logo-img{height:46px;width:auto;display:block}
+@keyframes fireflow{to{background-position:200% 0}}
+.btn{background:var(--fire);background-size:200% 100%;animation:fireflow 5s linear infinite;color:var(--navy);font-weight:700}
+.btn:hover{box-shadow:0 12px 30px rgba(202,164,92,.45)}
+.btn-outline{background:transparent;animation:none;border-color:var(--cream);color:var(--cream)}
+.btn-outline:hover{background:var(--cream);color:var(--bg)}
+.hero2 h1 span,.section-title span{background:linear-gradient(90deg,#caa45c,#fff,#caa45c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:fireflow 5s linear infinite}
+.checkbox-row input{width:22px;height:22px;accent-color:var(--orange)}
+.size-row{display:flex;gap:8px;margin-bottom:8px}
+.size-row input{flex:1;min-width:0}
+.size-row{align-items:center}
+.size-row input:first-of-type{flex:0 0 90px}
+.size-row span{color:var(--muted)}
+.size-row .rm{flex:0 0 36px;height:36px;background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;cursor:pointer}
+.size-row .rm:hover{border-color:var(--orange);color:var(--orange)}
+.permlrow{display:flex;gap:8px;margin:8px 0 12px}
+.permlrow input{max-width:220px}
+.shop-pill{padding:8px 18px;border-radius:999px;font-weight:800;font-size:.9rem;display:inline-block}
+.shop-pill.open{background:rgba(46,160,67,.16);color:#2ecc55}
+.shop-pill.closed{background:rgba(215,18,28,.14);color:#ff6a6a}

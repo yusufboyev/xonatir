@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#261711">
+  <meta name="description" content="Smash Burger menyusi — taomlar, tavsiflar va narxlar.">
+  <title>Menyu — Smash Burger</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="menu-page" id="menu">
+    <header class="menu-heading">
+      <div>
+        <p class="eyebrow">SMASH BURGER</p>
+        <h1 id="menu-title">Taomlar <span>menyusi</span></h1>
+      </div>
+      <p class="menu-intro">Taomni tanlang — alohida sahifada tavsifi va narxini ko‘ring.</p>
+    </header>
+
+    <div class="menu-controls">
+      <div class="category-list" id="category-list" role="group" aria-label="Taom turini tanlang"></div>
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <span class="visually-hidden">Menyudan qidirish</span>
+        <input id="menu-search" type="search" placeholder="Taom qidirish..." autocomplete="off">
+        <kbd>Ctrl K</kbd>
+      </label>
+    </div>
+
+    <p class="results-count" id="results-count" aria-live="polite"></p>
+    <div class="menu-grid" id="menu-grid" aria-labelledby="menu-title"></div>
+    <p class="empty-state" id="empty-state" hidden>Bu qidiruvga mos taom topilmadi. Boshqa so‘z bilan urinib ko‘ring.</p>
+    <p class="menu-disclaimer">Menyu va narxlar namunaviy.</p>
+  </main>
+</body>
+</html>

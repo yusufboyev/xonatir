@@ -1,0 +1,123 @@
+/* Midnight-blue brand overrides based on the supplied Xon Atir logo. */
+#glow { background: radial-gradient(circle, rgba(198, 166, 107, .12), transparent 65%); }
+.hero2 {
+  background:
+    linear-gradient(135deg, rgba(24, 47, 73, .78), rgba(8, 16, 28, .96) 62%),
+    radial-gradient(ellipse at 82% 20%, rgba(200, 169, 106, .12), transparent 48%);
+}
+.hero2::after { background: radial-gradient(ellipse at 50% 120%, rgba(64, 106, 145, .32), transparent 72%); }
+.hero-img::before { background: conic-gradient(var(--orange), var(--yellow), #769c86, var(--orange)); }
+.cta {
+  background: linear-gradient(135deg, #183d5d, #10243a 62%, #6f5d35);
+  box-shadow: 0 20px 60px rgba(3, 10, 20, .42);
+}
+.cta .btn { color: #08101c; }
+.menu-tools { background: rgba(8, 16, 28, .96); }
+.site-header { background: rgba(8, 16, 28, .96); }
+.chip.on, .chip:hover { background: var(--orange); color: #08101c; border-color: var(--orange); }
+.closed-bar { background: #10243a; color: #f2ead8; border-color: #263950; }
+.hero-pick-badge { background: rgba(200, 169, 106, .14); color: #f2ead8; border:1px solid rgba(200,169,106,.18); }
+.hero3d::before { background: radial-gradient(circle, rgba(200, 169, 106, .22), rgba(64, 106, 145, .16) 55%, transparent 72%); }
+.cat3d::before { background: radial-gradient(circle, rgba(200, 169, 106, .18), rgba(64, 106, 145, .16) 55%, transparent 72%); }
+.order-btn:hover { background: var(--yellow); color: #08101c; }
+.order-btn:disabled { cursor: not-allowed; opacity: .55; }
+.card-add-form { margin-top: 6px; }
+.picker-heading { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: .85rem; font-weight: 700; }
+.picker-hint { color: var(--muted); font-size: .78rem; font-weight: 400; }
+.fragrance-picker { display: flex; align-items: center; gap: 9px; margin: 8px 0 4px; }
+.color-swatch {
+  width: 25px; height: 25px; padding: 0; border-radius: 50%; border: 2px solid rgba(243, 240, 231, .38);
+  background: var(--swatch); cursor: pointer; transition: transform .18s, box-shadow .18s;
+}
+.color-swatch:hover { transform: scale(1.12); }
+.color-swatch.selected { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--swatch); }
+.bottle-preview { height: 112px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; perspective: 500px; }
+.bottle-preview:active { cursor: grabbing; }
+.preview-bottle { width: 75px; height: 102px; position: relative; transform: rotateY(var(--yaw, 0deg)); transition: transform .12s ease-out; transform-style: preserve-3d; }
+.preview-cap { position: absolute; z-index: 3; left: 28px; top: 0; width: 20px; height: 17px; border-radius: 5px 5px 2px 2px; background: linear-gradient(90deg, #92784a, #e3d3a7, #a78d5a); }
+.preview-neck { position: absolute; z-index: 2; left: 30px; top: 15px; width: 16px; height: 11px; background: linear-gradient(90deg, #a8b2a7, #f2f0e8, #9aa79d); }
+.preview-glass {
+  position: absolute; left: 6px; top: 23px; width: 63px; height: 75px; overflow: hidden;
+  border: 1px solid rgba(245, 248, 238, .88); border-radius: 13px 13px 17px 17px;
+  background: linear-gradient(105deg, rgba(255,255,255,.62), rgba(220,236,226,.18) 30%, rgba(255,255,255,.12) 65%, rgba(255,255,255,.48));
+  box-shadow: inset 4px 0 7px rgba(255,255,255,.45), inset -4px 0 9px rgba(255,255,255,.15), 0 10px 20px rgba(0,0,0,.24);
+  transform: translateZ(0);
+}
+.preview-liquid {
+  position: absolute; left: 4px; right: 4px; bottom: 4px; height: 56%; border-radius: 0 0 12px 12px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--liquid-color), white 32%), var(--liquid-color) 45%, color-mix(in srgb, var(--liquid-color), black 16%));
+  opacity: .82; transition: background .35s, height .35s;
+}
+.preview-liquid::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--liquid-color), white 24%); }
+.preview-label {
+  position: absolute; z-index: 2; left: 9px; right: 9px; top: 34px; min-height: 28px; padding: 5px 2px;
+  display: grid; align-content: center; text-align: center; color: #f2ead8; background: rgba(8, 16, 28, .88);
+  border: 1px solid rgba(230, 213, 170, .42); font: 600 6px Georgia, serif; letter-spacing: .3px;
+}
+.preview-label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preview-label small { font: 4px Arial, sans-serif; letter-spacing: 1.4px; margin-top: 2px; }
+.preview-glass > i { position: absolute; z-index: 3; left: 8px; top: 9px; height: 42px; width: 4px; border-radius: 5px; background: rgba(255,255,255,.65); }
+.card-add-form .card-foot { margin-top: 6px; }
+.card-add-form .order-btn { border: 0; cursor: pointer; }
+.card-add-form .order-btn:disabled { cursor: not-allowed; }
+.site-header { background: rgba(8, 16, 28, .96); border-color: var(--border); }
+.nav-links a.cart-link { background: var(--orange); color: #08101c; }
+.nav-links a.active, .nav-links a:hover { color: var(--yellow); }
+.opt .selected-color { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--swatch); margin-right: 5px; }
+/* Rendering and layout optimizations */
+.card {
+  contain: layout paint;
+  content-visibility: auto;
+  contain-intrinsic-size: 320px 420px;
+}
+.card-img img,
+.opt img,
+.logo-img,
+.hero-photo {
+  content-visibility: auto;
+}
+.hero3d canvas,
+.cat3d canvas {
+  transform: translateZ(0);
+  will-change: transform;
+}
+.site-header,
+.menu-tools,
+.order-bar {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.btn,
+.order-btn,
+.chip,
+.sz,
+.hero-arrow {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.order-btn,
+.nav-links a.cart-link,
+.chip.on,
+.chip:hover,
+.sz.on,
+.sz:hover {
+  color: #08101c;
+}
+@media (max-width:760px) {
+  .nav-links { background: var(--bg); }
+  .picker-heading { font-size: .8rem; }
+  .bottle-preview { height: 100px; }
+  .grid { grid-template-columns: 1fr; }
+  .card { contain-intrinsic-size: 300px 390px; }
+  .hero2 { padding: 48px 16px 64px; }
+  .hero2 h1 { text-shadow: 0 10px 30px rgba(3,9,18,.28); }
+  .hero2 .wrap { gap: 20px; }
+  .cat3d-wrap { margin-inline: 0; border-radius:18px; }
+  .menu-tools { top: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #glow,
+  #float,
+  .burst {
+    display: none;
+  }
+}
