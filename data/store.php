@@ -1623,7 +1623,7 @@
             "description": "fvdfsv\nv\nf\nv\nfvf",
             "price": 15000,
             "category": "Mashinalar uchun",
-            "image": "uploads/product_1796198495_7c049334.webp",
+            "image": "product_1796198495_7c049334.webp",
             "is_active": 1,
             "notes": {
                 "top": [],
