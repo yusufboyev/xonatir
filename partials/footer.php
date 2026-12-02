@@ -16,8 +16,8 @@
   </section>
 </div>
 <button id="top" aria-label="Tepaga">↑</button>
-<script src="assets/language.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/language.js?v=20261202e"></script>
+<script src="assets/app.js?v=20261202e"></script>
 </body>
 
 </html>

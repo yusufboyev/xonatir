@@ -18,6 +18,18 @@
   addEventListener('scroll', sc, { passive: true }); sc();
   topB.onclick = function () { scrollTo({ top: 0, behavior: 'smooth' }); };
 
+  // Yopishib turuvchi navbar: balandligi va skrolldagi soyasi
+  var hdr = $('.site-header');
+  if (hdr) {
+    var setHdrH = function () { document.documentElement.style.setProperty('--header-h', hdr.offsetHeight + 'px'); };
+    var hdrSc = function () { hdr.classList.toggle('scrolled', (window.scrollY || document.documentElement.scrollTop) > 8); };
+    setHdrH();
+    addEventListener('resize', setHdrH, { passive: true });
+    addEventListener('load', setHdrH);
+    addEventListener('scroll', hdrSc, { passive: true });
+    hdrSc();
+  }
+
   // Sichqoncha nuri
   var g = $('#glow');
   if (fine) addEventListener('mousemove', function (e) { g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; });
