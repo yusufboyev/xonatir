@@ -1,6 +1,6 @@
 <?php http_response_code(404); exit; ?>
 {
-    "next_id": 61,
+    "next_id": 62,
     "products": [
         {
             "id": 1,
@@ -1615,12 +1615,55 @@
                 }
             ],
             "color": "#ffa600"
+        },
+        {
+            "id": 61,
+            "brand": "dscs",
+            "name": "cdfcdscs",
+            "description": "fvdfsv\nv\nf\nv\nfvf",
+            "price": 15000,
+            "category": "Mashinalar uchun",
+            "image": "uploads/product_1796198495_7c049334.webp",
+            "is_active": 1,
+            "notes": {
+                "top": [],
+                "heart": [],
+                "base": []
+            },
+            "featured": 0,
+            "sizes": [
+                {
+                    "ml": 3,
+                    "price": 15000
+                },
+                {
+                    "ml": 5,
+                    "price": 25000
+                },
+                {
+                    "ml": 10,
+                    "price": 50000
+                },
+                {
+                    "ml": 15,
+                    "price": 75000
+                },
+                {
+                    "ml": 20,
+                    "price": 100000
+                },
+                {
+                    "ml": 30,
+                    "price": 150000
+                }
+            ],
+            "color": "#d4a24c"
         }
     ],
     "admins": [
         {
             "username": "admin",
-            "password_hash": "$2y$12$d2zOxA7H\/994HCDo7aoay.FfUv1BRTUlQ5Xv7kdOCrvbOJjYIRqJq"
+            "password_hash": "$2y$12$d2zOxA7H/994HCDo7aoay.FfUv1BRTUlQ5Xv7kdOCrvbOJjYIRqJq"
         }
     ],
     "settings": {

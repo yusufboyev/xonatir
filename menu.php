@@ -4,6 +4,17 @@ $pageTitle = 'Katalog – ' . SHOP_NAME;
 $active = 'menu';
 $byCat = [];
 foreach (products_all(true) as $p) { $byCat[$p['category']][] = $p; }
+
+// Tartib: Erkaklar, Ayollar, keyin qolgan kategoriyalar.
+$catRank = static function (string $cat): int {
+    if (stripos($cat, 'erkak') !== false) return 0;
+    if (stripos($cat, 'ayol') !== false) return 1;
+    return 2;
+};
+uksort($byCat, static function (string $a, string $b) use ($catRank): int {
+    return [$catRank($a), strtolower($a)] <=> [$catRank($b), strtolower($b)];
+});
+
 require __DIR__ . '/partials/header.php';
 ?>
 <section>
