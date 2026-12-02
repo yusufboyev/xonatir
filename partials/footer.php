@@ -11,7 +11,7 @@
       <label for="product-modal-size">Hajmni tanlang</label>
       <select id="product-modal-size"></select>
       <div class="product-modal-price" id="product-modal-price"></div>
-      <a class="btn product-modal-order" id="product-modal-order" href="#">Buyurtma berish</a>
+      <a class="btn product-modal-order" id="product-modal-order" href="#">Savat</a>
     </div>
   </section>
 </div>

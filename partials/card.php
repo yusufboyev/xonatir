@@ -29,7 +29,7 @@ foreach (($p['notes'] ?? []) as $notes) {
     <?php endif; ?>
     <div class="card-foot">
       <span class="price"><?= e(format_price($first['price'])) ?></span>
-      <?php if (orders_open()): ?><a class="order-btn" href="order.php?add=<?= (int)$p['id'] ?>&ml=<?= (int)$first['ml'] ?>">Buyurtma berish</a><?php else: ?><a class="order-btn off" href="#" onclick="return false">Yopiq</a><?php endif; ?>
+      <?php if (orders_open()): ?><a class="order-btn" href="order.php?add=<?= (int)$p['id'] ?>&ml=<?= (int)$first['ml'] ?>">Savat</a><?php else: ?><a class="order-btn off" href="#" onclick="return false">Yopiq</a><?php endif; ?>
     </div>
   </div>
 </div>

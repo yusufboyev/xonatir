@@ -6,7 +6,7 @@ html{scroll-padding-top:70px}
 #pre.off{opacity:0;visibility:hidden}
 #pre img{width:min(300px,70vw);animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.02)}}
 @keyframes bounce{to{transform:translateY(-18px) rotate(12deg)}}
-#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--orange),var(--yellow));z-index:1000}
+#prog{display:none}
 #glow{position:fixed;width:380px;height:380px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(202,164,92,.16),transparent 65%);transform:translate(-50%,-50%);z-index:0;left:-999px;top:-999px}
 .nav{position:relative}
 .nav-toggle{display:none;background:none;border:0;color:var(--cream);font-size:1.7rem;cursor:pointer}

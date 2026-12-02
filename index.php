@@ -17,14 +17,14 @@ require __DIR__ . '/partials/header.php';
       <?php if ($customHero || !$first): ?>
         <p>Razliv moyli atirlar: ayollar, erkaklar va unisex. Katalogdan tanlang, buyurtma bering — xodimimiz o‘zi qo‘ng‘iroq qiladi.</p>
         <a class="btn" href="menu.php">Katalogni ko‘rish</a>
-        <a class="btn btn-outline" href="order.php">Buyurtma berish</a>
+        <a class="btn btn-outline" href="order.php">Savat</a>
       <?php else: ?>
         <div class="hero-pick" id="heroPick">
           <span class="hero-pick-badge" id="heroPickBadge"<?= $first['featured'] ? '' : ' hidden' ?>>⭐ Mashhur</span>
           <div class="hero-pick-name" id="heroPickName"><?= e($first['title']) ?></div>
           <div class="hero-pick-price" id="heroPickPrice"><?= e($first['price']) ?><?php if ($first['ml'] > 0): ?> <span>/ <?= e($first['sizeLabel']) ?></span><?php endif; ?></div>
           <?php if (orders_open()): ?>
-            <a class="btn" id="heroPickBtn" href="<?= e($first['href']) ?>">Buyurtma berish</a>
+            <a class="btn" id="heroPickBtn" href="<?= e($first['href']) ?>">Savat</a>
           <?php else: ?>
             <a class="btn off" href="#" onclick="return false">Yopiq</a>
           <?php endif; ?>
