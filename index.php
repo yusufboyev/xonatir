@@ -2,7 +2,7 @@
 require_once __DIR__ . '/config/db.php';
 $pageTitle = SHOP_NAME . ' Parfum – xushbo‘y atirlar do‘koni';
 $active = 'home';
-$top = array_slice(products_all(true), 0, 3);
+$top = array_slice(products_all(true), 0, 6);
 $heroPicks = home_products(4);
 $heroData = hero_picks_data($heroPicks);
 $first = $heroData[0] ?? null;
