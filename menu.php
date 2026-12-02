@@ -40,7 +40,7 @@ require __DIR__ . '/partials/header.php';
     <?php foreach ($byCat as $cat => $items): ?>
       <div class="cat-block" data-cat="<?= e($cat) ?>">
         <h3 class="cat-title"><?= e($cat) ?></h3>
-        <div class="grid">
+        <div class="grid<?= count($items) === 1 ? ' single' : '' ?>">
           <?php foreach ($items as $p) { include __DIR__ . '/partials/card.php'; } ?>
         </div>
       </div>

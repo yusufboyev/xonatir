@@ -63,7 +63,7 @@ require __DIR__ . '/partials/header.php';
   <div class="container">
     <h2 class="section-title">Yangi <span>atirlar</span></h2>
     <p class="section-sub">Katalogdan tanlangan xushbo‘ylar</p>
-    <div class="grid">
+    <div class="grid<?= count($top) === 1 ? ' single' : '' ?>">
       <?php foreach ($top as $p) { include __DIR__ . '/partials/card.php'; } ?>
     </div>
     <p style="text-align:center;margin-top:30px"><a class="btn btn-outline" href="menu.php">Hamma katalog →</a></p>

@@ -10,10 +10,10 @@ $cartN = cart_count();
 <title><?= e($pageTitle ?? SHOP_NAME) ?></title>
 <link rel="icon" href="assets/img/logo-sm.jpg">
 <meta name="theme-color" content="#020d25">
-<link rel="stylesheet" href="assets/style.css?v=20261202b">
-<link rel="stylesheet" href="assets/theme.css?v=20261202b">
-<link rel="stylesheet" href="assets/site.css?v=20261202b">
-<link rel="stylesheet" href="assets/language.css?v=20261202b">
+<link rel="stylesheet" href="assets/style.css?v=20261202c">
+<link rel="stylesheet" href="assets/theme.css?v=20261202c">
+<link rel="stylesheet" href="assets/site.css?v=20261202c">
+<link rel="stylesheet" href="assets/language.css?v=20261202c">
 <noscript><style>#pre{display:none}.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
