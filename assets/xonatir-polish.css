@@ -119,11 +119,11 @@ button, input, select, textarea { font: inherit; }
 #glow {
   width: 150px;
   height: 150px;
-  opacity: .62;
+  opacity: .78;
   z-index: 1;
   mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(202,164,92,.22) 0%, rgba(202,164,92,.06) 38%, transparent 72%);
-  filter: blur(10px);
+  background: radial-gradient(circle, rgba(202,164,92,.34) 0%, rgba(202,164,92,.12) 38%, transparent 72%);
+  filter: blur(8px);
 }
 
 /* Unified color cleanup: no stale orange/red/navy leftovers. */
@@ -161,7 +161,7 @@ button, input, select, textarea { font: inherit; }
 .shop-pill.closed { background: var(--xn-soft); color: var(--xn-muted); }
 
 /* Katalog 3D flakoni kichrayib qolmasin: kengroq, biroz pastroq, dumoliq yoritish kattaroq. */
-.cat3d-wrap { max-width: 1100px; grid-template-columns: minmax(500px, 1.15fr) minmax(300px, .85fr); }
-.cat3d { width: 100%; max-width: 100%; min-width: 0; flex-shrink: 0; min-height: 320px; aspect-ratio: 4 / 3; }
+.cat3d-wrap { max-width: 960px; grid-template-columns: minmax(420px, 460px) minmax(300px, 1fr); }
+.cat3d { width: 100%; max-width: 460px; min-width: 0; flex-shrink: 0; min-height: 280px; aspect-ratio: 16 / 10; }
 .cat3d::before, .hero3d::before { inset: 4%; }
-@media (max-width: 760px) { .cat3d-wrap { grid-template-columns: 1fr; max-width: 560px; } .cat3d { min-height: 280px; } }
+@media (max-width: 760px) { .cat3d-wrap { grid-template-columns: 1fr; max-width: 520px; } .cat3d { min-height: 260px; max-width: 100%; } }
