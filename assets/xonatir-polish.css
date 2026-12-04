@@ -239,3 +239,8 @@ button, input, select, textarea { font: inherit; }
 
 /* hero2 dan olib tashlandi: faqat hero3d da qoladi. */
 .hero2 { overflow: visible; border-radius: 0; box-shadow: none; }
+
+/* hero3d dan ham olib tashlandi. */
+.hero2 #hero3d { overflow: visible; border-radius: 0; box-shadow: none; }
+.hero2 #hero3d::after { opacity: 1; }
+.hero2 #hero3d canvas { z-index: auto; }
