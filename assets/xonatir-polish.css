@@ -192,3 +192,11 @@ button, input, select, textarea { font: inherit; }
   background-size: 180px 150px, 230px 190px, 210px 170px, 260px 210px, 190px 160px, 240px 200px;
 }
 .hero2 #hero3d canvas { position: relative; z-index: 1; }
+
+/* Hero bo'limining ham foni tungi ko'k. */
+.hero2 {
+  background:
+    radial-gradient(ellipse at 82% 12%, rgba(16,42,74,.55), transparent 48%),
+    radial-gradient(ellipse at 12% 88%, rgba(202,164,92,.06), transparent 44%),
+    var(--xn-bg);
+}
