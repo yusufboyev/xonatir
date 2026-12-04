@@ -97,3 +97,20 @@ section { padding-block: clamp(36px, 6vw, 72px); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Aniq ko'rinish va mobile dizayn. */
+*, *::before, *::after { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 2px solid var(--xn-gold); outline-offset: 3px; }
+.nav-links a { color: var(--xn-text); }
+.nav-links a.cart-link { color: var(--xn-bg); }
+.section-title { line-height: 1.15; text-wrap: balance; }
+.section-sub { max-width: 68ch; margin-inline: auto; }
+.card-body h3, .contact-item h4 { overflow-wrap: anywhere; }
+.btn, .order-btn, .chip, .sz { min-height: 40px; }
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+  .hero2 h1 { font-size: clamp(2rem, 10vw, 2.6rem); }
+  .btn, .order-btn { width: 100%; text-align: center; }
+  .nav-links { max-height: 72vh; overflow-y: auto; }
+}
