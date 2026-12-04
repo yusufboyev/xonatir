@@ -170,16 +170,16 @@ export function createPerfumeDisplay(host, { category = 'Unisex', title = 'XON A
 
   const liquidMaterial = new THREE.MeshPhysicalMaterial({
     color: palette.liquid,
-    roughness: 0.055,
-    metalness: 0.02,
+    roughness: 0.045,
+    metalness: 0,
     clearcoat: 1,
-    clearcoatRoughness: 0.025,
+    clearcoatRoughness: 0.02,
     emissive: palette.liquid,
-    emissiveIntensity: 0.08,
-    transmission: 0.12,
+    emissiveIntensity: 0.05,
+    transmission: 0.08,
     transparent: true,
-    opacity: 0.96,
-    thickness: 0.55,
+    opacity: 0.98,
+    thickness: 0.8,
     ior: 1.33,
     attenuationColor: palette.liquid,
     attenuationDistance: 1.6,
@@ -197,9 +197,9 @@ export function createPerfumeDisplay(host, { category = 'Unisex', title = 'XON A
   neck.position.y = 1.52;
 
   const capGroup = new THREE.Group();
-  const capOuterMaterial = new THREE.MeshPhysicalMaterial({ color: palette.liquid, roughness: .10, metalness: .35, clearcoat: 1 });
-  const capTopMaterial = new THREE.MeshPhysicalMaterial({ color: palette.liquid, roughness: .16, metalness: .82, clearcoat: 1 });
-  const capBottomMaterial = new THREE.MeshPhysicalMaterial({ color: palette.liquid, roughness: .18, metalness: .80, clearcoat: 1 });
+  const capOuterMaterial = new THREE.MeshPhysicalMaterial({ color: palette.liquid, roughness: .22, metalness: .18, clearcoat: .75, clearcoatRoughness: .12, envMapIntensity: .75 });
+  const capTopMaterial = new THREE.MeshPhysicalMaterial({ color: palette.liquid, roughness: .24, metalness: .12, clearcoat: .65, clearcoatRoughness: .14, envMapIntensity: .65 });
+  const capBottomMaterial = new THREE.MeshPhysicalMaterial({ color: palette.liquid, roughness: .24, metalness: .12, clearcoat: .65, clearcoatRoughness: .14, envMapIntensity: .65 });
   const capOuter = new THREE.Mesh(
     new THREE.BoxGeometry(1.48, .72, 1.10, 2, 2, 2),
     capOuterMaterial,
@@ -401,7 +401,7 @@ export function createPerfumeDisplay(host, { category = 'Unisex', title = 'XON A
     const stylePulse = 1 - Math.sin(styleTransition * Math.PI) * .035;
     bottle.scale.setScalar(stylePulse);
     liquidMaterial.color.copy(currentLiquid);
-    liquidMaterial.emissive.copy(currentLiquid).multiplyScalar(0.12);
+    liquidMaterial.emissive.copy(currentLiquid).multiplyScalar(0.08);
     applyCapColor(currentLiquid);
     ringMaterial.color.copy(currentRing);
 
