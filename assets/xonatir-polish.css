@@ -209,16 +209,3 @@ button, input, select, textarea { font: inherit; }
 /* Fazo rejimi: tungi ko'k + yulduzlar, 3D atir ustida, canvas shaffof. */
 .hero2 #hero3d { background-color: var(--xn-bg); }
 .hero2 #hero3d canvas { background: transparent; }
-
-/* Canvas/fallbackni hero3d ichiga yopishtirish. */
-.hero2 #hero3d { position: relative; overflow: hidden; }
-.hero2 #hero3d canvas,
-.hero2 #hero3d .fallback {
-  position: absolute;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
