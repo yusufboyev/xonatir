@@ -15,7 +15,7 @@ $cartN = cart_count();
 <link rel="stylesheet" href="assets/site.css?v=20261202e">
 <link rel="stylesheet" href="assets/language.css?v=20261202e">
 <link rel="stylesheet" href="assets/palette.css?v=20261204">
-<link rel="stylesheet" href="assets/xonatir-polish.css?v=20261204i">
+<link rel="stylesheet" href="assets/xonatir-polish.css?v=20261204k">
 <noscript><style>#pre{display:none}.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
