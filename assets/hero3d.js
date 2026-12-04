@@ -95,8 +95,8 @@ function init() {
     side: THREE.DoubleSide,
   });
   const liquid = new THREE.Mesh(liquidGeometry(0, 0, 0), liquidMat);
-  liquid.scale.set(1.08, 1.14, 1.04);
-  liquid.position.y = -0.2;
+  liquid.scale.set(1, 1, 1);
+  liquid.position.y = -0.06;
   group.add(body, liquid);
 
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.45, 48),
@@ -288,7 +288,7 @@ function init() {
     liquid.rotation.z = liquidTilt;
     liquid.rotation.x = calm ? 0 : Math.sin(slosh.phase) * Math.min(0.05, Math.abs(slosh.velocity) * 0.014);
     liquid.position.x = calm ? 0 : Math.max(-0.16, Math.min(0.16, -slosh.offset * 0.16));
-    liquid.position.y = -0.2 + (calm ? 0 : Math.sin(slosh.phase * 0.72) * Math.min(0.035, Math.abs(slosh.velocity) * 0.012));
+    liquid.position.y = -0.06 + (calm ? 0 : Math.sin(slosh.phase * 0.72) * Math.min(0.025, Math.abs(slosh.velocity) * 0.009));
     const slope = Math.max(-0.46, Math.min(0.46, -Math.tan(bottleTilt) + slosh.offset * 0.2));
     const amplitude = Math.min(0.18, Math.abs(slosh.offset) * 0.58 + Math.abs(slosh.velocity) * 0.014);
     if (!calm) {
