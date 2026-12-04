@@ -11,11 +11,11 @@ $cartN = cart_count();
 <link rel="icon" href="assets/img/logo-sm.jpg">
 <meta name="theme-color" content="#0b1c38">
 <link rel="stylesheet" href="assets/style.css?v=20261202e">
-<link rel="stylesheet" href="assets/theme.css?v=20261202e">
+<link rel="stylesheet" href="assets/theme.css?v=20261204a">
 <link rel="stylesheet" href="assets/site.css?v=20261202e">
 <link rel="stylesheet" href="assets/language.css?v=20261202e">
 <link rel="stylesheet" href="assets/palette.css?v=20261204">
-<link rel="stylesheet" href="assets/xonatir-polish.css?v=20261204">
+<link rel="stylesheet" href="assets/xonatir-polish.css?v=20261204a">
 <noscript><style>#pre{display:none}.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
