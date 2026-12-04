@@ -47,7 +47,7 @@ function init() {
 
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.92;
+  renderer.toneMappingExposure = 0.86;
   renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab';
   host.appendChild(renderer.domElement);
   if (fallbackImg) fallbackImg.hidden = true;
@@ -73,12 +73,13 @@ function init() {
     return g;
   };
 
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, metalness: 0, transmission: 0.78, thickness: 0.55, ior: 1.5,
-    envMapIntensity: 0.65, clearcoat: 1, clearcoatRoughness: 0.08, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 8, depthWrite: false });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.055, metalness: 0, transmission: 0.82, thickness: 0.45, ior: 1.45,
+    envMapIntensity: 0.25, clearcoat: 0.35, clearcoatRoughness: 0.18, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 8, depthWrite: false });
   const body = new THREE.Mesh(ext(2.6, 3.2, 0.45, 1.3, 0.14), glass);
+  body.renderOrder = 1;
   const liquidMat = new THREE.MeshPhysicalMaterial({
     color: HUES.unisex.liquid,
-    roughness: 0.08,
+    roughness: 0.12,
     metalness: 0,
     clearcoat: 0,
     clearcoatRoughness: 1,
@@ -97,6 +98,7 @@ function init() {
   const liquid = new THREE.Mesh(liquidGeometry(0, 0, 0), liquidMat);
   liquid.scale.set(1, 1, 1);
   liquid.position.y = 0;
+  liquid.renderOrder = 2;
   group.add(body, liquid);
 
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.45, 48),
