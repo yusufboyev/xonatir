@@ -108,23 +108,23 @@ function init() {
   const capTopMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.24, metalness: 0.12, clearcoat: 0.65, clearcoatRoughness: 0.14, envMapIntensity: 0.65 });
   const capBottomMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.24, metalness: 0.12, clearcoat: 0.65, clearcoatRoughness: 0.14, envMapIntensity: 0.65 });
   const capOuter = new THREE.Mesh(
-    new THREE.BoxGeometry(1.48, 0.72, 1.10, 2, 2, 2),
+    new THREE.BoxGeometry(1.48, 0.60, 1.10, 2, 2, 2),
     capOuterMat,
   );
   capOuter.position.y = 2.67;
   const capTop = new THREE.Mesh(
-    new THREE.BoxGeometry(1.56, 0.09, 1.18, 2, 1, 2),
+    new THREE.BoxGeometry(1.56, 0.04, 1.18, 2, 1, 2),
     capTopMat,
   );
   capTop.position.y = 3.075;
   const capBottom = new THREE.Mesh(
-    new THREE.BoxGeometry(1.58, 0.10, 1.20, 2, 1, 2),
+    new THREE.BoxGeometry(1.58, 0.05, 1.20, 2, 1, 2),
     capBottomMat,
   );
   capBottom.position.y = 2.26;
   capGroup.add(capOuter, capTop, capBottom);
   const ringMat = new THREE.MeshStandardMaterial({ color: HUES.unisex.ring, roughness: 0.3, metalness: 0.4 });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.63, 0.04, 16, 64), ringMat);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.63, 0.025, 16, 64), ringMat);
   ring.rotation.x = Math.PI / 2; ring.position.y = 2.22;
   group.add(neck, capGroup, ring);
 
@@ -305,9 +305,9 @@ function init() {
 
 function liquidGeometry(slope, amplitude, phase) {
   const shape = new THREE.Shape();
-  const left = -0.98, right = 0.98, bottom = -1.30, radius = 0.18;
+  const left = -1.02, right = 1.02, bottom = -1.48, radius = 0.18;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const surface = (x) => clamp(-0.08 + slope * x + Math.sin(x * 2.8 + phase) * amplitude * (1 - Math.abs(x) / 1.12), -0.68, 0.48);
+  const surface = (x) => clamp(0.22 + slope * x + Math.sin(x * 2.8 + phase) * amplitude * (1 - Math.abs(x) / 1.12), -0.68, 0.58);
   shape.moveTo(left + radius, bottom);
   shape.lineTo(right - radius, bottom);
   shape.quadraticCurveTo(right, bottom, right, bottom + radius);
