@@ -30,8 +30,8 @@ img, video { max-width: 100%; height: auto; }
 .site-header,
 .site-header.scrolled {
   backdrop-filter: blur(18px) saturate(160%);
-  background: color-mix(in srgb, var(--xn-current) 32%, var(--xn-bg));
-  border-bottom-color: color-mix(in srgb, var(--xn-current) 55%, transparent);
+  background: var(--xn-bg);
+  border-bottom-color: rgba(202, 164, 92, .24);
 }
 .nav-links { align-items: center; }
 .nav-links a { border-radius: 999px; padding: .55rem .85rem; }
