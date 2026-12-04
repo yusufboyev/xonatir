@@ -200,3 +200,8 @@ button, input, select, textarea { font: inherit; }
     radial-gradient(ellipse at 12% 88%, rgba(202,164,92,.06), transparent 44%),
     var(--xn-bg);
 }
+
+/* Yulduzchalarni orqada, canvasdan alohida ko'rsatish. */
+.hero2 #hero3d::before { content: none; }
+.hero2 #hero3d::after { z-index: 1; opacity: .9; }
+.hero2 #hero3d canvas { z-index: 2; }
