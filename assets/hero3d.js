@@ -47,7 +47,7 @@ function init() {
 
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.86;
+  renderer.toneMappingExposure = 0.86; renderer.setClearColor(0x0b1c38, 0); renderer.setClearAlpha(0);
   renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab';
   host.appendChild(renderer.domElement);
   if (fallbackImg) fallbackImg.hidden = true;
