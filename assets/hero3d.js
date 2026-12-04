@@ -98,21 +98,24 @@ function init() {
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.45, 48),
     new THREE.MeshStandardMaterial({ color: 0xcfd6e2, metalness: 1, roughness: 0.2 }));
   neck.position.y = 1.95;
-  // Qopqoq katalogdagi 3D atir ko'rinishiga mos: to'rtburchak qopqoq, oltin ust/ost qismlar.
+  // Qopqoq katalog ko'rinishi + atir ichidagi suyuqlik rangiga moslanadi.
   const capGroup = new THREE.Group();
+  const capOuterMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.10, metalness: 0.35, clearcoat: 1 });
+  const capTopMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.16, metalness: 0.82, clearcoat: 1 });
+  const capBottomMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.18, metalness: 0.80, clearcoat: 1 });
   const capOuter = new THREE.Mesh(
     new THREE.BoxGeometry(1.48, 0.72, 1.10, 2, 2, 2),
-    new THREE.MeshPhysicalMaterial({ color: 0x102d4f, roughness: 0.10, metalness: 0.35, clearcoat: 1 }),
+    capOuterMat,
   );
   capOuter.position.y = 2.67;
   const capTop = new THREE.Mesh(
     new THREE.BoxGeometry(1.56, 0.09, 1.18, 2, 1, 2),
-    new THREE.MeshPhysicalMaterial({ color: 0xd4b66a, roughness: 0.16, metalness: 0.82, clearcoat: 1 }),
+    capTopMat,
   );
   capTop.position.y = 3.075;
   const capBottom = new THREE.Mesh(
     new THREE.BoxGeometry(1.58, 0.10, 1.20, 2, 1, 2),
-    new THREE.MeshPhysicalMaterial({ color: 0xc49a43, roughness: 0.18, metalness: 0.80, clearcoat: 1 }),
+    capBottomMat,
   );
   capBottom.position.y = 2.26;
   capGroup.add(capOuter, capTop, capBottom);
@@ -185,15 +188,24 @@ function init() {
 
   // ===== Ranglarni yumshoq almashtirish =====
   let curHue = { ...HUES.unisex }, nextHue = null, blend = 1;
+  function applyAccent(color) {
+    const c = new THREE.Color(color);
+    capOuterMat.color.copy(c);
+    capTopMat.color.copy(c);
+    capBottomMat.color.copy(c);
+    document.documentElement.style.setProperty('--xn-current', '#' + c.getHexString());
+  }
   function setHue(pair) {
-    if (pair.liquid === curHue.liquid) return;
+    if (pair.liquid === curHue.liquid) { applyAccent(pair.liquid); return; }
     nextHue = pair; blend = 0;
   }
   function tickHue(dt) {
     if (!nextHue) return;
     blend = Math.min(1, blend + dt * 2.2);
+    const capColor = new THREE.Color().lerpColors(new THREE.Color(curHue.liquid), new THREE.Color(nextHue.liquid), blend);
     liquidMat.color.lerpColors(new THREE.Color(curHue.liquid), new THREE.Color(nextHue.liquid), blend);
     ringMat.color.lerpColors(new THREE.Color(curHue.ring), new THREE.Color(nextHue.ring), blend);
+    applyAccent(capColor);
     if (blend >= 1) { curHue = { ...nextHue }; nextHue = null; }
   }
 

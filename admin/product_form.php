@@ -177,7 +177,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="form-group">
               <label class="checkbox-row"><input type="checkbox" id="uc" name="use_color" <?= !empty($product['color']) ? 'checked' : '' ?>> 🎨 3D flakon uchun maxsus rang tanlash</label>
               <input type="color" id="col" name="color" value="<?= e($product['color'] ?? '' ?: '#caa45c') ?>" style="margin-top:8px;width:70px;height:40px;border:1px solid var(--border);border-radius:8px;background:none;cursor:pointer">
-              <div class="hint">Belgilamasangiz, bosh sahifadagi 3D flakon kategoriya rangidan (ayol/erkak/unisex) foydalanadi.</div>
+              <div class="hint">Bu rang atir ichidagi suyuqlik, qopqoq va navbar aksent rangiga qo‘llanadi. Belgilamasangiz, kategoriya rangidan (ayol/erkak/unisex) foydalanadi.</div>
             </div>
             <div class="form-actions"><button class="btn" type="submit">Saqlash</button><a class="btn btn-outline" href="dashboard.php">Bekor qilish</a></div>
         </form>

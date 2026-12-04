@@ -197,21 +197,24 @@ export function createPerfumeDisplay(host, { category = 'Unisex', title = 'XON A
   neck.position.y = 1.52;
 
   const capGroup = new THREE.Group();
+  const capOuterMaterial = new THREE.MeshPhysicalMaterial({ color: palette.liquid, roughness: .10, metalness: .35, clearcoat: 1 });
+  const capTopMaterial = new THREE.MeshPhysicalMaterial({ color: palette.liquid, roughness: .16, metalness: .82, clearcoat: 1 });
+  const capBottomMaterial = new THREE.MeshPhysicalMaterial({ color: palette.liquid, roughness: .18, metalness: .80, clearcoat: 1 });
   const capOuter = new THREE.Mesh(
     new THREE.BoxGeometry(1.48, .72, 1.10, 2, 2, 2),
-    new THREE.MeshPhysicalMaterial({ color: 0x102d4f, roughness: .10, metalness: .35, clearcoat: 1 }),
+    capOuterMaterial,
   );
   capOuter.position.y = 2.08;
 
   const capTop = new THREE.Mesh(
     new THREE.BoxGeometry(1.56, .09, 1.18, 2, 1, 2),
-    new THREE.MeshPhysicalMaterial({ color: 0xd4b66a, roughness: .16, metalness: .82, clearcoat: 1 }),
+    capTopMaterial,
   );
   capTop.position.y = 2.48;
 
   const capBottom = new THREE.Mesh(
     new THREE.BoxGeometry(1.58, .10, 1.20, 2, 1, 2),
-    new THREE.MeshPhysicalMaterial({ color: 0xc49a43, roughness: .18, metalness: .80, clearcoat: 1 }),
+    capBottomMaterial,
   );
   capBottom.position.y = 1.70;
   capGroup.add(capOuter, capTop, capBottom);
@@ -286,6 +289,14 @@ export function createPerfumeDisplay(host, { category = 'Unisex', title = 'XON A
   const targetRing = new THREE.Color(palette.ring);
   const currentLiquid = targetLiquid.clone();
   const currentRing = targetRing.clone();
+  function applyCapColor(color) {
+    const c = new THREE.Color(color);
+    capOuterMaterial.color.copy(c);
+    capTopMaterial.color.copy(c);
+    capBottomMaterial.color.copy(c);
+    document.documentElement.style.setProperty('--xn-current', '#' + c.getHexString());
+  }
+  applyCapColor(currentLiquid);
   const targetStyle = {
     variant: bottleStyle.variant,
     capVariant: bottleStyle.capVariant,
@@ -391,6 +402,7 @@ export function createPerfumeDisplay(host, { category = 'Unisex', title = 'XON A
     bottle.scale.setScalar(stylePulse);
     liquidMaterial.color.copy(currentLiquid);
     liquidMaterial.emissive.copy(currentLiquid).multiplyScalar(0.12);
+    applyCapColor(currentLiquid);
     ringMaterial.color.copy(currentRing);
 
     const currentVariant = bottle.userData.style.variant;

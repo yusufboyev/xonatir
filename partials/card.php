@@ -14,7 +14,7 @@ foreach (($p['notes'] ?? []) as $notes) {
     }
 }
 ?>
-<div class="card" tabindex="0" role="button" aria-label="<?= e(product_title($p)) ?> haqida ma’lumot" data-search="<?= e(implode(' ', $searchFields)) ?>" data-product-id="<?= (int)$p['id'] ?>" data-product-title="<?= e(product_title($p)) ?>" data-product-description="<?= e($p['description'] ?? '') ?>" data-product-image="<?= e(product_img($p)) ?>" data-product-sizes="<?= e(json_encode($sz, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>" data-orders-open="<?= orders_open() ? '1' : '0' ?>">
+<div class="card" tabindex="0" role="button" aria-label="<?= e(product_title($p)) ?> haqida ma’lumot" data-search="<?= e(implode(' ', $searchFields)) ?>" data-product-id="<?= (int)$p['id'] ?>" data-product-title="<?= e(product_title($p)) ?>" data-product-description="<?= e($p['description'] ?? '') ?>" data-product-image="<?= e(product_img($p)) ?>" data-product-sizes="<?= e(json_encode($sz, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>" data-liquid-color="<?= e($p['color'] ?? '') ?>" data-orders-open="<?= orders_open() ? '1' : '0' ?>">
   <div class="card-img"><img src="<?= e(product_img($p)) ?>" alt="<?= e($p['name']) ?>" loading="lazy"></div>
   <div class="card-body">
     <?php if (!empty($p['brand'])): ?><div class="brand" data-lang-ignore><?= e($p['brand']) ?></div><?php endif; ?>

@@ -9,6 +9,16 @@
   --xn-muted: #b7c4d6;
   --xn-line: rgba(202, 164, 92, .24);
   --xn-shadow: 0 24px 70px rgba(0, 0, 0, .42);
+  --xn-current: var(--xn-gold);
+
+  /* Barcha joyda bir xil palette. */
+  --orange: var(--xn-gold);
+  --yellow: var(--xn-gold-light);
+  --cream: var(--xn-text);
+  --muted: var(--xn-muted);
+  --border: rgba(202, 164, 92, .24);
+  --card: var(--xn-card);
+  --bg2: var(--xn-soft);
 }
 
 html { scroll-behavior: smooth; }
@@ -17,7 +27,12 @@ a { text-underline-offset: .18em; }
 img, video { max-width: 100%; height: auto; }
 .container, .wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
 
-.site-header { backdrop-filter: blur(18px) saturate(160%); }
+.site-header,
+.site-header.scrolled {
+  backdrop-filter: blur(18px) saturate(160%);
+  background: color-mix(in srgb, var(--xn-current) 32%, var(--xn-bg));
+  border-bottom-color: color-mix(in srgb, var(--xn-current) 55%, transparent);
+}
 .nav-links { align-items: center; }
 .nav-links a { border-radius: 999px; padding: .55rem .85rem; }
 .nav-links a:hover, .nav-links a.active { background: rgba(202, 164, 92, .12); }

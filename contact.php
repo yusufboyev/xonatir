@@ -35,6 +35,12 @@ require __DIR__ . '/partials/header.php';
     </div>
 
     <p class="xn-note" style="margin-top:18px">O‘zbekiston bo‘ylab dastavka mavjud. Ma’lumotlar sayt, @xonatir va @xonatir_bogot hisoblari bilan bir xil ko‘rsatilgan.</p>
+
+    <div class="contact-item" style="margin-top:18px">
+      <div class="ico">📍</div>
+      <h4>Manzil</h4>
+      <p><?= e(SHOP_ADDRESS) ?></p>
+    </div>
   </div>
 </section>
 <?php require __DIR__ . '/partials/footer.php'; ?>
