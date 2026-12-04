@@ -98,13 +98,28 @@ function init() {
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.45, 48),
     new THREE.MeshStandardMaterial({ color: 0xcfd6e2, metalness: 1, roughness: 0.2 }));
   neck.position.y = 1.95;
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1.0, 64),
-    new THREE.MeshPhysicalMaterial({ color: 0xf4f6fa, roughness: 0.25, clearcoat: 1 }));
-  cap.position.y = 2.67;
+  // Qopqoq katalogdagi 3D atir ko'rinishiga mos: to'rtburchak qopqoq, oltin ust/ost qismlar.
+  const capGroup = new THREE.Group();
+  const capOuter = new THREE.Mesh(
+    new THREE.BoxGeometry(1.48, 0.72, 1.10, 2, 2, 2),
+    new THREE.MeshPhysicalMaterial({ color: 0x102d4f, roughness: 0.10, metalness: 0.35, clearcoat: 1 }),
+  );
+  capOuter.position.y = 2.67;
+  const capTop = new THREE.Mesh(
+    new THREE.BoxGeometry(1.56, 0.09, 1.18, 2, 1, 2),
+    new THREE.MeshPhysicalMaterial({ color: 0xd4b66a, roughness: 0.16, metalness: 0.82, clearcoat: 1 }),
+  );
+  capTop.position.y = 3.075;
+  const capBottom = new THREE.Mesh(
+    new THREE.BoxGeometry(1.58, 0.10, 1.20, 2, 1, 2),
+    new THREE.MeshPhysicalMaterial({ color: 0xc49a43, roughness: 0.18, metalness: 0.80, clearcoat: 1 }),
+  );
+  capBottom.position.y = 2.26;
+  capGroup.add(capOuter, capTop, capBottom);
   const ringMat = new THREE.MeshStandardMaterial({ color: HUES.unisex.ring, roughness: 0.3, metalness: 0.4 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.63, 0.04, 16, 64), ringMat);
   ring.rotation.x = Math.PI / 2; ring.position.y = 2.22;
-  group.add(neck, cap, ring);
+  group.add(neck, capGroup, ring);
 
   // Yorliq: atirning HAQIQIY rasmi bo'lsa shuni, bo'lmasa chizilgan matnni ko'rsatadi
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = 320;
