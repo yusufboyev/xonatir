@@ -244,3 +244,26 @@ button, input, select, textarea { font: inherit; }
 .hero2 #hero3d { overflow: visible; border-radius: 0; box-shadow: none; }
 .hero2 #hero3d::after { opacity: 1; }
 .hero2 #hero3d canvas { z-index: auto; }
+
+/* hero3d fonidagi tungi ko'k + kichik yulduzlarni hero2 ga ham qo'llash. */
+.hero2 {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(16,42,74,.72), transparent 62%),
+    linear-gradient(180deg, #102a4a, #0b1c38);
+}
+.hero2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .72;
+  background-image:
+    radial-gradient(1px 1px at 17% 23%, rgba(245,243,238,.85), transparent),
+    radial-gradient(1px 1px at 73% 18%, rgba(245,243,238,.70), transparent),
+    radial-gradient(1.2px 1.2px at 42% 67%, rgba(243,234,217,.62), transparent),
+    radial-gradient(1px 1px at 84% 61%, rgba(245,243,238,.58), transparent),
+    radial-gradient(1px 1px at 28% 82%, rgba(243,234,217,.55), transparent),
+    radial-gradient(1.1px 1.1px at 58% 44%, rgba(245,243,238,.48), transparent);
+  background-size: 180px 150px, 230px 190px, 210px 170px, 260px 210px, 190px 160px, 240px 200px;
+}
