@@ -73,21 +73,21 @@ function init() {
     return g;
   };
 
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, metalness: 0, transmission: 0.9, thickness: 0.45, ior: 1.5,
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, metalness: 0, transmission: 0.78, thickness: 0.55, ior: 1.5,
     envMapIntensity: 1.5, clearcoat: 1, clearcoatRoughness: 0.05, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 8, depthWrite: false });
   const body = new THREE.Mesh(ext(2.6, 3.2, 0.45, 1.3, 0.14), glass);
   const liquidMat = new THREE.MeshPhysicalMaterial({
     color: HUES.unisex.liquid,
-    roughness: 0.08,
-    metalness: 0.02,
+    roughness: 0.045,
+    metalness: 0,
     clearcoat: 1,
-    clearcoatRoughness: 0.04,
+    clearcoatRoughness: 0.02,
     emissive: HUES.unisex.liquid,
-    emissiveIntensity: 0.12,
-    transmission: 0.12,
+    emissiveIntensity: 0.08,
+    transmission: 0.08,
     transparent: true,
-    opacity: 0.96,
-    thickness: 0.55,
+    opacity: 0.98,
+    thickness: 0.8,
     ior: 1.33,
     side: THREE.DoubleSide,
   });
