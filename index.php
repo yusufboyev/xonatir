@@ -77,6 +77,6 @@ require __DIR__ . '/partials/header.php';
 </div>
 <?php if ($first && !$customHero): ?>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
-<script type="module" src="assets/hero3d.js"></script>
+<script type="module" src="assets/hero3d.js?v=20261204b"></script>
 <?php endif; ?>
 <?php require __DIR__ . '/partials/footer.php'; ?>
