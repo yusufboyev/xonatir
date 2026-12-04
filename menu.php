@@ -51,5 +51,5 @@ require __DIR__ . '/partials/header.php';
 </section>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <script type="application/json" id="heroPicksData"><?= json_encode($heroData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
-<script type="module" src="assets/hero3d.js?v=20261204g"></script>
+<script type="module" src="assets/hero3d.js?v=20261204h"></script>
 <?php require __DIR__ . '/partials/footer.php'; ?>

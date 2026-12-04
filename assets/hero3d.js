@@ -237,7 +237,7 @@ function init() {
     const dRot = dx * 0.012;
     group.rotation.y += dRot; velY = dRot;
     // Haqiqiy suyuqlik: siljish qarama-qarshi tomonga haydab, keyin urg'u bilan joyiga qaytadi.
-    slosh.velocity = Math.max(-2.4, Math.min(2.4, slosh.velocity + dx * 0.0032 + dy * 0.0038));
+    slosh.velocity = Math.max(-2.4, Math.min(2.4, slosh.velocity + dx * 0.005 + dy * 0.006));
     slosh.tiltVelocity = Math.max(-1.8, Math.min(1.8, slosh.tiltVelocity + dy * 0.0028 - dx * 0.0012));
   });
   function endDrag() { if (!dragging) return; dragging = false; el.style.cursor = 'grab'; resumeAt = performance.now() + 1200; }
@@ -287,10 +287,10 @@ function init() {
     const liquidTilt = calm ? 0 : Math.max(-0.22, Math.min(0.22, -bottleTilt * 0.45 + slosh.tilt));
     liquid.rotation.z = liquidTilt;
     liquid.rotation.x = calm ? 0 : Math.sin(slosh.phase) * Math.min(0.05, Math.abs(slosh.velocity) * 0.014);
-    liquid.position.x = calm ? 0 : Math.max(-0.16, Math.min(0.16, -slosh.offset * 0.16));
-    liquid.position.y = (calm ? 0 : Math.sin(slosh.phase * 0.72) * Math.min(0.018, Math.abs(slosh.velocity) * 0.007));
+    liquid.position.x = calm ? 0 : Math.max(-0.18, Math.min(0.18, -slosh.offset * 0.18));
+    liquid.position.y = (calm ? 0 : Math.sin(slosh.phase * 0.72) * Math.min(0.024, Math.abs(slosh.velocity) * 0.009));
     const slope = Math.max(-0.46, Math.min(0.46, -Math.tan(bottleTilt) + slosh.offset * 0.2));
-    const amplitude = Math.min(0.18, Math.abs(slosh.offset) * 0.58 + Math.abs(slosh.velocity) * 0.014);
+    const amplitude = Math.min(0.22, Math.abs(slosh.offset) * 0.72 + Math.abs(slosh.velocity) * 0.018);
     if (!calm) {
       liquid.geometry.dispose();
       liquid.geometry = liquidGeometry(slope, amplitude, slosh.phase);
@@ -305,9 +305,9 @@ function init() {
 
 function liquidGeometry(slope, amplitude, phase) {
   const shape = new THREE.Shape();
-  const left = -0.94, right = 0.94, bottom = -1.12, radius = 0.18;
+  const left = -0.98, right = 0.98, bottom = -1.30, radius = 0.18;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const surface = (x) => clamp(-0.12 + slope * x + Math.sin(x * 2.8 + phase) * amplitude * (1 - Math.abs(x) / 1.12), -0.68, 0.48);
+  const surface = (x) => clamp(-0.08 + slope * x + Math.sin(x * 2.8 + phase) * amplitude * (1 - Math.abs(x) / 1.12), -0.68, 0.48);
   shape.moveTo(left + radius, bottom);
   shape.lineTo(right - radius, bottom);
   shape.quadraticCurveTo(right, bottom, right, bottom + radius);
