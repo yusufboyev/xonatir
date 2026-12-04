@@ -236,3 +236,6 @@ button, input, select, textarea { font: inherit; }
     radial-gradient(1.1px 1.1px at 58% 44%, rgba(245,243,238,.48), transparent);
   background-size: 180px 150px, 230px 190px, 210px 170px, 260px 210px, 190px 160px, 240px 200px;
 }
+
+/* hero2 dan olib tashlandi: faqat hero3d da qoladi. */
+.hero2 { overflow: visible; border-radius: 0; box-shadow: none; }
