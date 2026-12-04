@@ -1,5 +1,5 @@
 /* ===== Xon Atir mavzusi: tungi ko'k, oq va oltin ===== */
-:root{--navy:#020d25;--bg:#020d25;--bg2:#081832;--card:#0b1c38;--orange:#caa45c;--yellow:#f3ead9;--cream:#f5f3ee;--muted:#9fb0c9;--border:#1d3150;
+:root{--navy:#0b1c38;--bg:#0b1c38;--bg2:#081832;--card:#102a4a;--orange:#caa45c;--yellow:#f3ead9;--cream:#f5f3ee;--muted:#9fb0c9;--border:#1d3150;
  --fire:linear-gradient(90deg,#8a6a24,#caa45c,#f0d998,#caa45c,#8a6a24)}
 body,body.admin-body{background:var(--bg)}
 .site-header,.admin-header{background:var(--bg)}

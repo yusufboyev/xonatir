@@ -9,7 +9,7 @@ $cartN = cart_count();
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($pageTitle ?? SHOP_NAME) ?></title>
 <link rel="icon" href="assets/img/logo-sm.jpg">
-<meta name="theme-color" content="#020d25">
+<meta name="theme-color" content="#0b1c38">
 <link rel="stylesheet" href="assets/style.css?v=20261202e">
 <link rel="stylesheet" href="assets/theme.css?v=20261202e">
 <link rel="stylesheet" href="assets/site.css?v=20261202e">
