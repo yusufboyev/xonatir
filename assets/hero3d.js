@@ -83,15 +83,19 @@ function init() {
     clearcoat: 1,
     clearcoatRoughness: 0.02,
     emissive: HUES.unisex.liquid,
-    emissiveIntensity: 0.08,
-    transmission: 0.08,
+    emissiveIntensity: 0.04,
+    transmission: 0.04,
     transparent: true,
-    opacity: 0.98,
+    opacity: 0.99,
     thickness: 0.8,
     ior: 1.33,
+    envMapIntensity: 0.25,
+    attenuationColor: new THREE.Color(0xffffff),
+    attenuationDistance: 1.8,
     side: THREE.DoubleSide,
   });
-  const liquid = new THREE.Mesh(ext(2.25, 2.5, 0.38, 1.0, 0.1), liquidMat);
+  const liquid = new THREE.Mesh(liquidGeometry(0, 0, 0), liquidMat);
+  liquid.scale.set(1.08, 1.14, 1.04);
   liquid.position.y = -0.2;
   group.add(body, liquid);
 
@@ -100,9 +104,9 @@ function init() {
   neck.position.y = 1.95;
   // Qopqoq katalog ko'rinishi + atir ichidagi suyuqlik rangiga moslanadi.
   const capGroup = new THREE.Group();
-  const capOuterMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.10, metalness: 0.35, clearcoat: 1 });
-  const capTopMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.16, metalness: 0.82, clearcoat: 1 });
-  const capBottomMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.18, metalness: 0.80, clearcoat: 1 });
+  const capOuterMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.22, metalness: 0.18, clearcoat: 0.75, clearcoatRoughness: 0.12, envMapIntensity: 0.75 });
+  const capTopMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.24, metalness: 0.12, clearcoat: 0.65, clearcoatRoughness: 0.14, envMapIntensity: 0.65 });
+  const capBottomMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.24, metalness: 0.12, clearcoat: 0.65, clearcoatRoughness: 0.14, envMapIntensity: 0.65 });
   const capOuter = new THREE.Mesh(
     new THREE.BoxGeometry(1.48, 0.72, 1.10, 2, 2, 2),
     capOuterMat,
@@ -182,8 +186,8 @@ function init() {
   scene.add(dust);
 
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 6, 6);
-  const rim = new THREE.PointLight(0xff2020, 55, 25); rim.position.set(-5, 1, -3);
-  const fill = new THREE.PointLight(0x4f7cff, 28, 25); fill.position.set(5, -2, 3);
+  const rim = new THREE.PointLight(0xff2020, 24, 25); rim.position.set(-5, 1, -3);
+  const fill = new THREE.PointLight(0x4f7cff, 14, 25); fill.position.set(5, -2, 3);
   scene.add(key, rim, fill);
 
   // ===== Ranglarni yumshoq almashtirish =====
@@ -285,9 +289,38 @@ function init() {
     liquid.rotation.x = calm ? 0 : Math.sin(slosh.phase) * Math.min(0.05, Math.abs(slosh.velocity) * 0.014);
     liquid.position.x = calm ? 0 : Math.max(-0.16, Math.min(0.16, -slosh.offset * 0.16));
     liquid.position.y = -0.2 + (calm ? 0 : Math.sin(slosh.phase * 0.72) * Math.min(0.035, Math.abs(slosh.velocity) * 0.012));
-    liquidMat.emissive.copy(liquidMat.color).multiplyScalar(0.12 + Math.min(0.08, Math.abs(slosh.velocity) * 0.02));
+    const slope = Math.max(-0.46, Math.min(0.46, -Math.tan(bottleTilt) + slosh.offset * 0.2));
+    const amplitude = Math.min(0.18, Math.abs(slosh.offset) * 0.58 + Math.abs(slosh.velocity) * 0.014);
+    if (!calm) {
+      liquid.geometry.dispose();
+      liquid.geometry = liquidGeometry(slope, amplitude, slosh.phase);
+    }
+    liquidMat.emissive.copy(liquidMat.color).multiplyScalar(0.04 + Math.min(0.03, Math.abs(slosh.velocity) * 0.01));
 
     renderer.render(scene, camera);
     host.classList.add('ready');
   })();
+}
+
+function liquidGeometry(slope, amplitude, phase) {
+  const shape = new THREE.Shape();
+  const left = -1.04, right = 1.04, bottom = -1.42, radius = 0.2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const surface = (x) => clamp(-0.12 + slope * x + Math.sin(x * 2.8 + phase) * amplitude * (1 - Math.abs(x) / 1.12), -0.68, 0.48);
+  shape.moveTo(left + radius, bottom);
+  shape.lineTo(right - radius, bottom);
+  shape.quadraticCurveTo(right, bottom, right, bottom + radius);
+  shape.lineTo(right, surface(right));
+  const segments = 28;
+  for (let i = 1; i <= segments; i++) {
+    const x = right - ((right - left) * i) / segments;
+    shape.lineTo(x, surface(x));
+  }
+  shape.lineTo(left, bottom + radius);
+  shape.quadraticCurveTo(left, bottom, left + radius, bottom);
+  shape.closePath();
+  const geometry = new THREE.ExtrudeGeometry(shape, { depth: 0.88, bevelEnabled: false, curveSegments: 10 });
+  geometry.translate(0, 0, -0.44);
+  geometry.computeVertexNormals();
+  return geometry;
 }
