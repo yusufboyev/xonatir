@@ -1,4 +1,13 @@
-<footer><img class="logo-img" src="assets/img/logo-wide.png" alt="Xon Atir Parfum"><div>© <?= date('Y') ?> <?= e(SHOP_NAME) ?> Parfum. Barcha huquqlar himoyalangan.</div></footer>
+<footer class="footer-xn">
+  <img class="logo-img" src="assets/img/logo-wide.png" alt="Xon Atir Parfum">
+  <nav class="xn-social" aria-label="Ijtimoiy tarmoqlar">
+    <a href="<?= e(SHOP_INSTAGRAM) ?>" target="_blank" rel="noopener">Instagram @xonatir</a>
+    <a href="https://www.instagram.com/xonatir_bogot" target="_blank" rel="noopener">@xonatir_bogot</a>
+    <a href="<?= e(SHOP_TELEGRAM) ?>" target="_blank" rel="noopener">Telegram @xonatir</a>
+    <a href="https://t.me/xonatirbot" target="_blank" rel="noopener">Bot</a>
+  </nav>
+  <div>© <?= date('Y') ?> <?= e(SHOP_NAME) ?> Parfum. Barcha huquqlar himoyalangan.</div>
+</footer>
 <div class="product-modal" id="product-modal" hidden>
   <div class="product-modal-backdrop" data-modal-close></div>
   <section class="product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
