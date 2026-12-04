@@ -22,7 +22,7 @@ require __DIR__ . '/partials/header.php';
   <div class="container">
     <h1 class="section-title">Bizning <span>katalog</span></h1>
     <p class="section-sub">Atir va iforlar bilan tanishing — tanlaganingizni buyurtma qiling</p>
-    <div class="cat3d-wrap hero3d-wrap">
+    <div class="cat3d-wrap">
       <div class="cat3d hero3d" id="hero3d" data-cat="<?= e(array_key_first($byCat) ?: 'Unisex') ?>" data-title="">
         <img class="fallback" id="heroFallback" src="assets/img/unisex.svg" alt="3D atir flakoni">
       </div>
