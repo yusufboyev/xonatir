@@ -48,5 +48,6 @@ require __DIR__ . '/partials/header.php';
     <p class="no-res" hidden>😕 Hech narsa topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</p>
   </div>
 </section>
-<script type="module" src="assets/dist/catalog3d.js"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<script type="module" src="assets/catalog3d.js"></script>
 <?php require __DIR__ . '/partials/footer.php'; ?>

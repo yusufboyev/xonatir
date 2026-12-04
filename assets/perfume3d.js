@@ -140,14 +140,15 @@ export function createPerfumeDisplay(host, { category = 'Unisex', title = 'XON A
   const glass = new THREE.MeshPhysicalMaterial({
     color: 0xf4fbff,
     roughness: 0.012,
-    transmission: 0.97,
-    thickness: 0.42,
+    transmission: 0.88,
+    thickness: 0.55,
     ior: 1.46,
     envMapIntensity: 2.15,
     clearcoat: 1,
     clearcoatRoughness: 0.012,
     attenuationColor: new THREE.Color(0xa8cadc),
-    attenuationDistance: 2.4,
+    attenuationDistance: 1.8,
+    depthWrite: false,
   });
   const bottleStyle = {
     variant: styleSeed % 3,
@@ -174,8 +175,14 @@ export function createPerfumeDisplay(host, { category = 'Unisex', title = 'XON A
     clearcoat: 1,
     clearcoatRoughness: 0.025,
     emissive: palette.liquid,
-    emissiveIntensity: 0.05,
-    transmission: 0.08,
+    emissiveIntensity: 0.08,
+    transmission: 0.12,
+    transparent: true,
+    opacity: 0.96,
+    thickness: 0.55,
+    ior: 1.33,
+    attenuationColor: palette.liquid,
+    attenuationDistance: 1.6,
     side: THREE.DoubleSide,
   });
   const liquid = new THREE.Mesh(liquidGeometry(0, 0, 0), liquidMaterial);

@@ -73,10 +73,24 @@ function init() {
     return g;
   };
 
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, metalness: 0, transmission: 1, thickness: 0.35, ior: 1.5,
-    envMapIntensity: 1.5, clearcoat: 1, clearcoatRoughness: 0.05, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 12 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, metalness: 0, transmission: 0.9, thickness: 0.45, ior: 1.5,
+    envMapIntensity: 1.5, clearcoat: 1, clearcoatRoughness: 0.05, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 8, depthWrite: false });
   const body = new THREE.Mesh(ext(2.6, 3.2, 0.45, 1.3, 0.14), glass);
-  const liquidMat = new THREE.MeshPhysicalMaterial({ color: HUES.unisex.liquid, roughness: 0.1, clearcoat: 1, emissive: 0x200000, emissiveIntensity: 0.5 });
+  const liquidMat = new THREE.MeshPhysicalMaterial({
+    color: HUES.unisex.liquid,
+    roughness: 0.08,
+    metalness: 0.02,
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    emissive: HUES.unisex.liquid,
+    emissiveIntensity: 0.12,
+    transmission: 0.12,
+    transparent: true,
+    opacity: 0.96,
+    thickness: 0.55,
+    ior: 1.33,
+    side: THREE.DoubleSide,
+  });
   const liquid = new THREE.Mesh(ext(2.25, 2.5, 0.38, 1.0, 0.1), liquidMat);
   liquid.position.y = -0.2;
   group.add(body, liquid);
@@ -178,16 +192,22 @@ function init() {
   show(0);
 
   // ===== Tutib aylantirish (pointer drag) + bo'sh turganda sekin aylanish =====
-  let dragging = false, lastX = 0, velY = 0, idleSpin = calm ? 0 : 0.28, resumeAt = 0;
+  let dragging = false, lastX = 0, lastY = 0, velY = 0, idleSpin = calm ? 0 : 0.28, resumeAt = 0;
+  const slosh = { offset: 0, velocity: 0, phase: 0, tilt: 0, tiltVelocity: 0 };
   const el = renderer.domElement;
   el.addEventListener('pointerdown', (e) => {
-    dragging = true; lastX = e.clientX; velY = 0; el.style.cursor = 'grabbing'; el.setPointerCapture(e.pointerId);
+    dragging = true; lastX = e.clientX; lastY = e.clientY; velY = 0; el.style.cursor = 'grabbing'; el.setPointerCapture(e.pointerId);
   });
   el.addEventListener('pointermove', (e) => {
     if (!dragging) return;
-    const dx = e.clientX - lastX; lastX = e.clientX;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
     const dRot = dx * 0.012;
     group.rotation.y += dRot; velY = dRot;
+    // Haqiqiy suyuqlik: siljish qarama-qarshi tomonga haydab, keyin urg'u bilan joyiga qaytadi.
+    slosh.velocity = Math.max(-2.4, Math.min(2.4, slosh.velocity + dx * 0.0032 + dy * 0.0038));
+    slosh.tiltVelocity = Math.max(-1.8, Math.min(1.8, slosh.tiltVelocity + dy * 0.0028 - dx * 0.0012));
   });
   function endDrag() { if (!dragging) return; dragging = false; el.style.cursor = 'grab'; resumeAt = performance.now() + 1200; }
   el.addEventListener('pointerup', endDrag);
@@ -223,6 +243,23 @@ function init() {
       else if (performance.now() > resumeAt) { group.rotation.y += idleSpin * dt; }
       group.position.y = calm ? 0 : Math.sin(clock.getElapsedTime() * 0.9) * 0.1;
     }
+
+    // Suyuqlikning yuzasi va qatlami shisha bilan birga, lekin joyidan sekinroq harakatlanadi.
+    slosh.velocity += -slosh.offset * 17 * dt;
+    slosh.velocity *= Math.exp(-3.6 * dt);
+    slosh.offset = Math.max(-0.34, Math.min(0.34, slosh.offset + slosh.velocity * dt));
+    slosh.tiltVelocity += -slosh.tilt * 19 * dt;
+    slosh.tiltVelocity *= Math.exp(-4.2 * dt);
+    slosh.tilt = Math.max(-0.32, Math.min(0.32, slosh.tilt + slosh.tiltVelocity * dt));
+    slosh.phase += dt * (5 + Math.min(8, Math.abs(slosh.velocity) * 3));
+    const bottleTilt = group.rotation.z || 0;
+    const liquidTilt = calm ? 0 : Math.max(-0.22, Math.min(0.22, -bottleTilt * 0.45 + slosh.tilt));
+    liquid.rotation.z = liquidTilt;
+    liquid.rotation.x = calm ? 0 : Math.sin(slosh.phase) * Math.min(0.05, Math.abs(slosh.velocity) * 0.014);
+    liquid.position.x = calm ? 0 : Math.max(-0.16, Math.min(0.16, -slosh.offset * 0.16));
+    liquid.position.y = -0.2 + (calm ? 0 : Math.sin(slosh.phase * 0.72) * Math.min(0.035, Math.abs(slosh.velocity) * 0.012));
+    liquidMat.emissive.copy(liquidMat.color).multiplyScalar(0.12 + Math.min(0.08, Math.abs(slosh.velocity) * 0.02));
+
     renderer.render(scene, camera);
     host.classList.add('ready');
   })();
