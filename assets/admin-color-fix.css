@@ -1,0 +1,16 @@
+﻿/* Admin unified palette. */
+.admin-body { background: var(--bg); color: var(--cream); }
+.btn-edit { background: rgba(202,164,92,.14); color: var(--yellow); border-color: var(--border); }
+.btn-edit:hover { background: var(--yellow); color: var(--bg); }
+.btn-del { background: rgba(202,164,92,.10); color: var(--yellow); border-color: var(--border); }
+.btn-del:hover { background: var(--orange); color: var(--bg); }
+.btn-logout:hover { border-color: var(--orange); color: var(--yellow); }
+.badge-on { color: var(--yellow); }
+.badge-off { color: var(--muted); }
+.error-box { background: var(--card); border-color: var(--border); color: var(--cream); }
+.admin-table tbody tr:hover td { background: rgba(202,164,92,.06); }
+.thumb, .opt img { background: var(--bg2); }
+.shop-pill.open { background: var(--bg2); color: var(--yellow); }
+.shop-pill.closed { background: var(--bg2); color: var(--muted); }
+.flash { background: rgba(202,164,92,.10); border-color: var(--orange); color: var(--yellow); }
+.btn-edit:hover, .btn-del:hover, .order-btn, .btn-edit:hover { color: var(--bg); }

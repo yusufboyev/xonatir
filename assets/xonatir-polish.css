@@ -114,3 +114,37 @@ button, input, select, textarea { font: inherit; }
   .btn, .order-btn { width: 100%; text-align: center; }
   .nav-links { max-height: 72vh; overflow-y: auto; }
 }
+
+/* Unified color cleanup: no stale orange/red/navy leftovers. */
+.site-header,
+.site-header.scrolled,
+.menu-tools { background: var(--xn-bg); }
+.order-bar { background: color-mix(in srgb, var(--xn-bg) 94%, transparent); }
+.card-img { background: radial-gradient(circle at 50% 45%, rgba(202,164,92,.16), var(--xn-bg)); }
+.feat > div, .stat, .contact-item, .card, .product-modal-panel { background: linear-gradient(180deg, var(--xn-soft), var(--xn-card)); }
+.btn { background: var(--fire); color: var(--xn-bg); }
+.btn-outline { background: transparent; border-color: var(--xn-line); color: var(--xn-text); }
+.btn-outline:hover { background: var(--xn-text); color: var(--xn-bg); }
+.order-btn { background: var(--xn-gold); color: var(--xn-bg); }
+.order-btn:hover { background: var(--xn-gold-light); color: var(--xn-bg); }
+.order-btn.off { background: var(--xn-soft); color: var(--xn-muted); }
+.nav-links a.cart-link { background: var(--xn-gold); color: var(--xn-bg); }
+.chip.on, .chip:hover, .sz.on, .sz:hover { background: var(--xn-gold); color: var(--xn-bg); border-color: var(--xn-gold); }
+#top, .qty button:hover { color: var(--xn-bg); }
+.hero-img::before { background: conic-gradient(var(--xn-gold), var(--xn-gold-light), var(--xn-bg), var(--xn-gold)); }
+.closed-bar { background: var(--xn-soft); color: var(--xn-gold-light); border-color: var(--xn-line); }
+
+/* Admin palette cleanup. */
+.admin-body { background: var(--xn-bg); }
+.btn-edit { background: rgba(202,164,92,.14); color: var(--xn-gold-light); border-color: var(--xn-line); }
+.btn-edit:hover { background: var(--xn-gold); color: var(--xn-bg); }
+.btn-del { background: rgba(202,164,92,.10); color: var(--xn-gold-light); border-color: var(--xn-line); }
+.btn-del:hover { background: var(--xn-gold); color: var(--xn-bg); }
+.btn-logout:hover { border-color: var(--xn-gold); color: var(--xn-gold-light); }
+.badge-on { color: var(--xn-gold-light); }
+.badge-off { color: var(--xn-muted); }
+.error-box { background: var(--xn-soft); border-color: var(--xn-line); color: var(--xn-text); }
+.admin-table tbody tr:hover td { background: rgba(202,164,92,.06); }
+.thumb, .opt img { background: var(--xn-soft); }
+.shop-pill.open { background: var(--xn-soft); color: var(--xn-gold-light); }
+.shop-pill.closed { background: var(--xn-soft); color: var(--xn-muted); }

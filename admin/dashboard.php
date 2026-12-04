@@ -48,6 +48,7 @@ unset($_SESSION['flash']);
   <title>Admin panel</title>
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/theme.css?v=2">
+<link rel="stylesheet" href="../assets/admin-color-fix.css">
 </head>
 
 <body class="admin-body">
