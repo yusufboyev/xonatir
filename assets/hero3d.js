@@ -47,7 +47,7 @@ function init() {
 
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
+  renderer.toneMappingExposure = 0.92;
   renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab';
   host.appendChild(renderer.domElement);
   if (fallbackImg) fallbackImg.hidden = true;
@@ -74,29 +74,29 @@ function init() {
   };
 
   const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, metalness: 0, transmission: 0.78, thickness: 0.55, ior: 1.5,
-    envMapIntensity: 1.5, clearcoat: 1, clearcoatRoughness: 0.05, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 8, depthWrite: false });
+    envMapIntensity: 0.65, clearcoat: 1, clearcoatRoughness: 0.08, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 8, depthWrite: false });
   const body = new THREE.Mesh(ext(2.6, 3.2, 0.45, 1.3, 0.14), glass);
   const liquidMat = new THREE.MeshPhysicalMaterial({
     color: HUES.unisex.liquid,
-    roughness: 0.045,
+    roughness: 0.08,
     metalness: 0,
-    clearcoat: 0.45,
-    clearcoatRoughness: 0.16,
-    emissive: HUES.unisex.liquid,
-    emissiveIntensity: 0.04,
-    transmission: 0.04,
-    transparent: true,
-    opacity: 0.99,
-    thickness: 0.8,
+    clearcoat: 0,
+    clearcoatRoughness: 1,
+    emissive: 0x000000,
+    emissiveIntensity: 0,
+    transmission: 0,
+    transparent: false,
+    opacity: 1,
+    thickness: 0,
     ior: 1.33,
-    envMapIntensity: 0.25,
-    attenuationColor: new THREE.Color(0xffffff),
-    attenuationDistance: 1.8,
+    envMapIntensity: 0,
+    attenuationColor: new THREE.Color(HUES.unisex.liquid),
+    attenuationDistance: 100,
     side: THREE.DoubleSide,
   });
   const liquid = new THREE.Mesh(liquidGeometry(0, 0, 0), liquidMat);
   liquid.scale.set(1, 1, 1);
-  liquid.position.y = -0.06;
+  liquid.position.y = 0;
   group.add(body, liquid);
 
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.45, 48),
@@ -288,14 +288,15 @@ function init() {
     liquid.rotation.z = liquidTilt;
     liquid.rotation.x = calm ? 0 : Math.sin(slosh.phase) * Math.min(0.05, Math.abs(slosh.velocity) * 0.014);
     liquid.position.x = calm ? 0 : Math.max(-0.16, Math.min(0.16, -slosh.offset * 0.16));
-    liquid.position.y = -0.06 + (calm ? 0 : Math.sin(slosh.phase * 0.72) * Math.min(0.025, Math.abs(slosh.velocity) * 0.009));
+    liquid.position.y = (calm ? 0 : Math.sin(slosh.phase * 0.72) * Math.min(0.018, Math.abs(slosh.velocity) * 0.007));
     const slope = Math.max(-0.46, Math.min(0.46, -Math.tan(bottleTilt) + slosh.offset * 0.2));
     const amplitude = Math.min(0.18, Math.abs(slosh.offset) * 0.58 + Math.abs(slosh.velocity) * 0.014);
     if (!calm) {
       liquid.geometry.dispose();
       liquid.geometry = liquidGeometry(slope, amplitude, slosh.phase);
     }
-    liquidMat.emissive.copy(liquidMat.color).multiplyScalar(0.04 + Math.min(0.03, Math.abs(slosh.velocity) * 0.01));
+    liquidMat.emissive.set(0x000000);
+    liquidMat.emissiveIntensity = 0;
 
     renderer.render(scene, camera);
     host.classList.add('ready');
@@ -304,7 +305,7 @@ function init() {
 
 function liquidGeometry(slope, amplitude, phase) {
   const shape = new THREE.Shape();
-  const left = -1.04, right = 1.04, bottom = -1.42, radius = 0.2;
+  const left = -0.94, right = 0.94, bottom = -1.12, radius = 0.18;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const surface = (x) => clamp(-0.12 + slope * x + Math.sin(x * 2.8 + phase) * amplitude * (1 - Math.abs(x) / 1.12), -0.68, 0.48);
   shape.moveTo(left + radius, bottom);
