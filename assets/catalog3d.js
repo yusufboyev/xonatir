@@ -1,4 +1,4 @@
-import { createPerfumeDisplay } from './perfume3d.js';
+import { createPerfumeDisplay } from './perfume3d.js?v=20261204c';
 
 const host = document.getElementById('cat3d');
 if (host) {

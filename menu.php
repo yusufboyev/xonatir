@@ -49,5 +49,5 @@ require __DIR__ . '/partials/header.php';
   </div>
 </section>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
-<script type="module" src="assets/catalog3d.js"></script>
+<script type="module" src="assets/catalog3d.js?v=20261204c"></script>
 <?php require __DIR__ . '/partials/footer.php'; ?>
