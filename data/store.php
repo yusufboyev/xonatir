@@ -5330,8 +5330,8 @@
                 "heart": [],
                 "base": []
             },
-            "featured": 0,
-            "color": "",
+            "featured": 1,
+            "color": "#f50a2d",
             "stock": 1
         },
         {
