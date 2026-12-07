@@ -19,7 +19,8 @@ if (isset($_GET['add'])) {
     $c = cart_get();
     add_to_cart((int)$_GET['add'] . (isset($_GET['ml']) ? ':' . (int)$_GET['ml'] : ''), $c);
     $_SESSION['cart'] = $c;
-    header('Location: order.php');
+    // Savatga qo'shilgach foydalanuvchi katalogda qoladi.
+    header('Location: menu.php');
     exit;
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
