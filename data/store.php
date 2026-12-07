@@ -35,7 +35,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -79,7 +79,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -123,7 +123,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -167,7 +167,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -211,7 +211,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -255,7 +255,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -299,7 +299,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -343,7 +343,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -387,7 +387,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -411,7 +411,7 @@
                 }
             ],
             "category": "Mashinalar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -435,7 +435,7 @@
                 }
             ],
             "category": "Mashinalar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -479,7 +479,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -523,7 +523,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -567,7 +567,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -611,7 +611,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -655,7 +655,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -699,7 +699,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -743,7 +743,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -787,7 +787,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -831,7 +831,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -875,7 +875,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -919,7 +919,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -963,7 +963,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1007,7 +1007,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1051,7 +1051,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1095,7 +1095,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1139,7 +1139,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1183,7 +1183,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1227,7 +1227,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1271,7 +1271,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1315,7 +1315,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1359,7 +1359,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1403,7 +1403,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1447,7 +1447,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1491,7 +1491,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1535,7 +1535,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1579,7 +1579,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1623,7 +1623,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1667,7 +1667,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1711,7 +1711,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1755,7 +1755,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1799,7 +1799,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1843,7 +1843,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1887,7 +1887,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1931,7 +1931,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -1975,7 +1975,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2019,7 +2019,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2063,7 +2063,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2107,7 +2107,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2151,7 +2151,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2195,7 +2195,7 @@
                 }
             ],
             "category": "Mashinalar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2239,7 +2239,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2283,7 +2283,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2327,7 +2327,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2371,7 +2371,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2415,7 +2415,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2459,7 +2459,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2503,7 +2503,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2547,7 +2547,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2591,7 +2591,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2635,7 +2635,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2679,7 +2679,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2723,7 +2723,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2747,7 +2747,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2791,7 +2791,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2835,7 +2835,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2879,7 +2879,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2923,7 +2923,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -2967,7 +2967,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3011,7 +3011,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3055,7 +3055,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3099,7 +3099,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3143,7 +3143,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3187,7 +3187,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3231,7 +3231,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3275,7 +3275,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3319,7 +3319,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3363,7 +3363,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3407,7 +3407,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3451,7 +3451,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3495,7 +3495,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3539,7 +3539,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3583,7 +3583,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3627,7 +3627,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3671,7 +3671,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3715,7 +3715,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3759,7 +3759,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3803,7 +3803,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3847,7 +3847,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3891,7 +3891,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3935,7 +3935,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -3979,7 +3979,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4023,7 +4023,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4067,7 +4067,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4111,7 +4111,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4155,7 +4155,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4199,7 +4199,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4243,7 +4243,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4287,7 +4287,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4331,7 +4331,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4375,7 +4375,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4419,7 +4419,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4463,7 +4463,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4507,7 +4507,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4551,7 +4551,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4595,7 +4595,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4639,7 +4639,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4683,7 +4683,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4727,7 +4727,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4771,7 +4771,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4815,7 +4815,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4859,7 +4859,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4903,7 +4903,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4947,7 +4947,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -4991,7 +4991,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5035,7 +5035,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5079,7 +5079,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5123,7 +5123,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5167,7 +5167,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5211,7 +5211,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5255,7 +5255,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5279,7 +5279,7 @@
                 }
             ],
             "category": "Mashinalar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5323,7 +5323,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5367,7 +5367,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5411,7 +5411,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5455,7 +5455,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5499,7 +5499,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5543,7 +5543,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5587,7 +5587,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5631,7 +5631,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5675,7 +5675,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5719,7 +5719,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5763,7 +5763,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5807,7 +5807,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5851,7 +5851,7 @@
                 }
             ],
             "category": "Ayollar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5895,7 +5895,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5939,7 +5939,7 @@
                 }
             ],
             "category": "Unisex",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 1,
             "notes": {
                 "top": [],
@@ -5983,7 +5983,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 0,
             "notes": {
                 "top": [],
@@ -6027,7 +6027,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 0,
             "notes": {
                 "top": [],
@@ -6071,7 +6071,7 @@
                 }
             ],
             "category": "Erkaklar uchun",
-            "image": "",
+            "image": "xon-atir.jpg",
             "is_active": 0,
             "notes": {
                 "top": [],
