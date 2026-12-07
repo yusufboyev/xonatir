@@ -244,15 +244,24 @@ function cart_count(): int
 }
 function cart_lines(): array
 {
-    $lines = []; $total = 0;
+    $lines = [];
+    $total = 0;
     foreach (cart_get() as $key => $q) {
         $parts = explode(':', (string)$key);
         $p = product_get((int)$parts[0]);
         $ml = (int)($parts[1] ?? 0);
-        if (!$p || empty($p['is_active']) || $q <= 0) { continue; }
+        if (!$p || empty($p['is_active']) || $q <= 0) {
+            continue;
+        }
         $price = null;
-        foreach (product_sizes($p) as $sz) { if ($sz['ml'] === $ml) { $price = $sz['price']; } }
-        if ($price === null) { continue; }
+        foreach (product_sizes($p) as $sz) {
+            if ($sz['ml'] === $ml) {
+                $price = $sz['price'];
+            }
+        }
+        if ($price === null) {
+            continue;
+        }
         $lines[] = ['p' => $p, 'ml' => $ml, 'price' => $price, 'qty' => (int)$q, 'key' => (string)$key];
         $total += $price * $q;
     }
@@ -476,90 +485,127 @@ function order_remove(int $id): void
     store_save($d);
 }
 
-function mb_strtolower_safe(string $s): string { return function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s); }
+function mb_strtolower_safe(string $s): string
+{
+    return function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s);
+}
 
 // ===== Hajmlar (ml) va narxlar =====
 function product_sizes(array $p): array
 {
     $out = [];
     foreach (($p['sizes'] ?? []) as $z) {
-        $ml = (int)($z['ml'] ?? 0); $pr = (float)($z['price'] ?? 0);
-        if ($ml >= 0 && $pr > 0) { $out[$ml] = ['ml' => $ml, 'price' => $pr]; }
+        $ml = (int)($z['ml'] ?? 0);
+        $pr = (float)($z['price'] ?? 0);
+        if ($ml >= 0 && $pr > 0) {
+            $out[$ml] = ['ml' => $ml, 'price' => $pr];
+        }
     }
     ksort($out);
-    if (!$out) { $out[0] = ['ml' => 0, 'price' => (float)($p['price'] ?? 0)]; }
+    if (!$out) {
+        $out[0] = ['ml' => 0, 'price' => (float)($p['price'] ?? 0)];
+    }
     return array_values($out);
 }
-function size_label(int $ml): string { return $ml > 0 ? $ml . ' ml' : 'dona'; }
+function size_label(int $ml): string
+{
+    return $ml > 0 ? $ml . ' ml' : 'dona';
+}
 function sizes_text(array $p): string
 {
     $t = [];
-    foreach (product_sizes($p) as $z) { $t[] = size_label($z['ml']) . ': ' . number_format($z['price'], 0, ',', ' '); }
+    foreach (product_sizes($p) as $z) {
+        $t[] = size_label($z['ml']) . ': ' . number_format($z['price'], 0, ',', ' ');
+    }
     return implode(' · ', $t);
 }
 
-function product_title(array $p): string { return trim((string)($p['brand'] ?? '') . ' ' . (string)($p['name'] ?? '')); }
+function product_title(array $p): string
+{
+    return trim((string)($p['brand'] ?? '') . ' ' . (string)($p['name'] ?? ''));
+}
 
 // ===== Buyurtma qabul qilish vaqti =====
-function time_in_window(): bool {
-    $now = date('H:i'); $o = SHOP_ORDER_OPEN; $c = SHOP_ORDER_CLOSE;
+function time_in_window(): bool
+{
+    $now = date('H:i');
+    $o = SHOP_ORDER_OPEN;
+    $c = SHOP_ORDER_CLOSE;
     return $o <= $c ? ($now >= $o && $now < $c) : ($now >= $o || $now < $c);
 }
-function shop_is_open(): bool {
+function shop_is_open(): bool
+{
     return (string)setting_get('shop_open', '1') === '1';
 }
-function shop_set_open(bool $open): void {
+function shop_set_open(bool $open): void
+{
     setting_set('shop_open', $open ? '1' : '0');
 }
-function orders_open(): bool {
+function orders_open(): bool
+{
     return shop_is_open() && time_in_window();
 }
-function orders_hours_text(): string {
+function orders_hours_text(): string
+{
     return 'Buyurtmalar har kuni ' . SHOP_ORDER_OPEN . ' dan ' . SHOP_ORDER_CLOSE . ' gacha qabul qilinadi.';
 }
-function closed_page(): void {
-    $pageTitle = 'Buyurtma – ' . SHOP_NAME; $active = 'cart';
+function closed_page(): void
+{
+    $pageTitle = 'Buyurtma – ' . SHOP_NAME;
+    $active = 'cart';
     $manually = !shop_is_open();
     require __DIR__ . '/../partials/header.php';
     echo '<div class="narrow"><div class="success" style="margin-top:24px"><div style="font-size:3rem">' . ($manually ? '🔴' : '🌙') . '</div>'
-       . '<h2>' . ($manually ? 'Do‘kon hozircha vaqtinchalik yopiq' : 'Hozir buyurtma qabul qilinmaydi') . '</h2>'
-       . '<p class="hint" style="font-size:1rem;margin:8px 0 20px">' . ($manually ? 'Kuting, tez orada ochilamiz! 🍔' : e(orders_hours_text()) . ' Katalogni ko‘rib chiqing, ertaga buyurtma bering.') . '</p>'
-       . '<a class="btn" href="menu.php">Katalogni ko‘rish</a></div></div>';
+        . '<h2>' . ($manually ? 'Do‘kon hozircha vaqtinchalik yopiq' : 'Hozir buyurtma qabul qilinmaydi') . '</h2>'
+        . '<p class="hint" style="font-size:1rem;margin:8px 0 20px">' . ($manually ? 'Kuting, tez orada ochilamiz! 🍔' : e(orders_hours_text()) . ' Katalogni ko‘rib chiqing, ertaga buyurtma bering.') . '</p>'
+        . '<a class="btn" href="menu.php">Katalogni ko‘rish</a></div></div>';
     require __DIR__ . '/../partials/footer.php';
 }
 
 // ===== Bosh sahifa: eng ko'p sotilgan va mashhur (admin belgilagan) atirlar =====
-function best_selling_titles(): array {
+function best_selling_titles(): array
+{
     $counts = [];
     foreach (store_load()['orders'] ?? [] as $o) {
         foreach ($o['items'] ?? [] as $it) {
             $t = (string)($it['name'] ?? '');
-            if ($t !== '') { $counts[$t] = ($counts[$t] ?? 0) + (int)($it['qty'] ?? 0); }
+            if ($t !== '') {
+                $counts[$t] = ($counts[$t] ?? 0) + (int)($it['qty'] ?? 0);
+            }
         }
     }
     arsort($counts);
     return $counts;
 }
 
-function home_products(int $limit = 6): array {
+function home_products(int $limit = 6): array
+{
     $active = products_all(true);
     $sold = best_selling_titles();
     $score = function (array $p) use ($sold) {
         return (!empty($p['featured']) ? 1000000 : 0) + ($sold[product_title($p)] ?? 0);
     };
-    usort($active, function ($a, $b) use ($score) { return $score($b) <=> $score($a); });
+    usort($active, function ($a, $b) use ($score) {
+        return $score($b) <=> $score($a);
+    });
     return array_slice($active, 0, $limit);
 }
 
 // ===== Bosh sahifadagi 3D ko'rgazma uchun kategoriya rangi =====
-function category_hue(string $category): string {
+function category_hue(string $category): string
+{
     $c = mb_strtolower_safe($category);
-    if (strpos($c, 'ayol') !== false) { return 'women'; }
-    if (strpos($c, 'erkak') !== false) { return 'men'; }
+    if (strpos($c, 'ayol') !== false) {
+        return 'women';
+    }
+    if (strpos($c, 'erkak') !== false) {
+        return 'men';
+    }
     return 'unisex';
 }
 
-function hero_picks_data(array $picks): array {
+function hero_picks_data(array $picks): array
+{
     $out = [];
     foreach ($picks as $p) {
         $sz = product_sizes($p)[0];

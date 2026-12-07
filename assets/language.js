@@ -13,7 +13,7 @@
 
   try {
     currentLanguage = localStorage.getItem(languageKey) === 'cyrillic' ? 'cyrillic' : 'latin';
-  } catch (error) {}
+  } catch (error) { }
 
   function isUpper(character) {
     return character !== character.toLowerCase();
@@ -148,7 +148,7 @@
     currentLanguage = language;
     try {
       localStorage.setItem(languageKey, language);
-    } catch (error) {}
+    } catch (error) { }
     translateTree(document.body);
     updatePicker();
     document.documentElement.lang = language === 'cyrillic' ? 'uz-Cyrl' : 'uz-Latn';

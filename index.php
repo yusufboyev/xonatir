@@ -20,7 +20,7 @@ require __DIR__ . '/partials/header.php';
         <a class="btn btn-outline" href="order.php">Savat</a>
       <?php else: ?>
         <div class="hero-pick" id="heroPick">
-          <span class="hero-pick-badge" id="heroPickBadge"<?= $first['featured'] ? '' : ' hidden' ?>>⭐ Mashhur</span>
+          <span class="hero-pick-badge" id="heroPickBadge" <?= $first['featured'] ? '' : ' hidden' ?>>⭐ Mashhur</span>
           <div class="hero-pick-name" id="heroPickName"><?= e($first['title']) ?></div>
           <div class="hero-pick-price" id="heroPickPrice"><?= e($first['price']) ?><?php if ($first['ml'] > 0): ?> <span>/ <?= e($first['sizeLabel']) ?></span><?php endif; ?></div>
           <?php if (orders_open()): ?>
@@ -42,7 +42,9 @@ require __DIR__ . '/partials/header.php';
         </div>
         <?php if (count($heroData) > 1): ?><button type="button" class="hero-arrow hero-arrow-next" aria-label="Keyingi atir">›</button><?php endif; ?>
       </div>
-      <script type="application/json" id="heroPicksData"><?= json_encode($heroData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+      <script type="application/json" id="heroPicksData">
+        <?= json_encode($heroData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+      </script>
     <?php endif; ?>
   </div>
 </div>
@@ -64,7 +66,9 @@ require __DIR__ . '/partials/header.php';
     <h2 class="section-title">Yangi <span>atirlar</span></h2>
     <p class="section-sub">Katalogdan tanlangan xushbo‘ylar</p>
     <div class="grid<?= count($top) === 1 ? ' single' : '' ?>">
-      <?php foreach ($top as $p) { include __DIR__ . '/partials/card.php'; } ?>
+      <?php foreach ($top as $p) {
+        include __DIR__ . '/partials/card.php';
+      } ?>
     </div>
     <p style="text-align:center;margin-top:30px"><a class="btn btn-outline" href="menu.php">Hamma katalog →</a></p>
   </div>
@@ -76,7 +80,7 @@ require __DIR__ . '/partials/header.php';
   <a class="btn" href="menu.php">Atirlarni ko‘rish</a>
 </div>
 <?php if ($first && !$customHero): ?>
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
-<script type="module" src="assets/hero3d.js"></script>
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+  <script type="module" src="assets/hero3d.js"></script>
 <?php endif; ?>
 <?php require __DIR__ . '/partials/footer.php'; ?>

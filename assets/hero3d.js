@@ -14,8 +14,8 @@ function init() {
   if (!picks.length) return;
 
   const HUES = {
-    women:  { liquid: 0xd7121c, ring: 0xd7121c },
-    men:    { liquid: 0x3d6bd6, ring: 0x3d6bd6 },
+    women: { liquid: 0xd7121c, ring: 0xd7121c },
+    men: { liquid: 0x3d6bd6, ring: 0x3d6bd6 },
     unisex: { liquid: 0xcaa45c, ring: 0xcaa45c },
   };
   function colorPairFor(p) {
@@ -73,8 +73,10 @@ function init() {
     return g;
   };
 
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.055, metalness: 0, transmission: 0.82, thickness: 0.45, ior: 1.45,
-    envMapIntensity: 0.25, clearcoat: 0.35, clearcoatRoughness: 0.18, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 8, depthWrite: false });
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, roughness: 0.055, metalness: 0, transmission: 0.82, thickness: 0.45, ior: 1.45,
+    envMapIntensity: 0.25, clearcoat: 0.35, clearcoatRoughness: 0.18, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 8, depthWrite: false
+  });
   const body = new THREE.Mesh(ext(2.6, 3.2, 0.45, 1.3, 0.14), glass);
   body.renderOrder = 1;
   const liquidMat = new THREE.MeshPhysicalMaterial({
@@ -180,8 +182,10 @@ function init() {
 
   const dust = (() => {
     const n = 140, p = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { const r = 3 + Math.random() * 4, a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1);
-      p[i * 3] = r * Math.sin(b) * Math.cos(a); p[i * 3 + 1] = r * Math.cos(b) * 0.9; p[i * 3 + 2] = r * Math.sin(b) * Math.sin(a) - 1; }
+    for (let i = 0; i < n; i++) {
+      const r = 3 + Math.random() * 4, a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1);
+      p[i * 3] = r * Math.sin(b) * Math.cos(a); p[i * 3 + 1] = r * Math.cos(b) * 0.9; p[i * 3 + 2] = r * Math.sin(b) * Math.sin(a) - 1;
+    }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
     return new THREE.Points(g, new THREE.PointsMaterial({ size: 0.05, color: 0xffffff, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }));
   })();

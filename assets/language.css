@@ -1,4 +1,8 @@
-.language-picker { position: relative; z-index: 80; }
+.language-picker {
+  position: relative;
+  z-index: 80;
+}
+
 .language-toggle {
   display: inline-flex;
   align-items: center;
@@ -17,11 +21,24 @@
   transition: background .18s ease, color .18s ease;
 }
 
-.language-toggle::after { content: "⌄"; display: inline-block; font-size: .9em; transition: transform .18s ease; }
-.language-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+.language-toggle::after {
+  content: "⌄";
+  display: inline-block;
+  font-size: .9em;
+  transition: transform .18s ease;
+}
+
+.language-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
 .language-toggle:hover,
 .language-toggle:focus-visible,
-.language-toggle[aria-expanded="true"] { background: var(--orange); color: var(--navy); }
+.language-toggle[aria-expanded="true"] {
+  background: var(--orange);
+  color: var(--navy);
+}
+
 .language-options {
   position: absolute;
   top: calc(100% + 8px);
@@ -32,9 +49,13 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card);
-  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
 }
-.language-options[hidden] { display: none; }
+
+.language-options[hidden] {
+  display: none;
+}
+
 .language-option {
   padding: 9px 12px;
   border: 0;
@@ -45,10 +66,22 @@
   font: inherit;
   cursor: pointer;
 }
+
 .language-option:hover,
-.language-option[aria-current="true"] { background: rgba(202,164,92,.18); color: var(--yellow); }
-.admin-header .language-picker { margin-left: auto; }
-.login-card > .language-picker { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+.language-option[aria-current="true"] {
+  background: rgba(202, 164, 92, .18);
+  color: var(--yellow);
+}
+
+.admin-header .language-picker {
+  margin-left: auto;
+}
+
+.login-card>.language-picker {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
 
 @media (max-width: 760px) {
   .site-header .language-toggle {

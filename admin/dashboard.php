@@ -48,7 +48,7 @@ unset($_SESSION['flash']);
   <title>Admin panel</title>
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/theme.css?v=2">
-<link rel="stylesheet" href="../assets/admin-color-fix.css">
+  <link rel="stylesheet" href="../assets/admin-color-fix.css">
 </head>
 
 <body class="admin-body">
@@ -59,7 +59,7 @@ unset($_SESSION['flash']);
         <span class="admin-badge">Salom, <b><?= e($_SESSION['admin_name'] ?? 'admin') ?></b></span>
         &nbsp; <a class="btn-logout" href="../index.php" target="_blank">Sayt</a>
         <a class="btn-logout" href="prices.php">Narxlar</a>
-      <a class="btn-logout" href="settings.php">Bosh sahifa rasmi</a>
+        <a class="btn-logout" href="settings.php">Bosh sahifa rasmi</a>
         <a class="btn-logout" href="orders.php">Buyurtmalar<?php $nn = orders_new_count();
                                                             if ($nn) {
                                                               echo ' <b style="color:var(--yellow)">(' . $nn . ' yangi)</b>';
@@ -76,11 +76,11 @@ unset($_SESSION['flash']);
     </div>
     <p style="margin:10px 0 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
       <span class="shop-pill <?= shop_is_open() ? 'open' : 'closed' ?>"><?= shop_is_open() ? '🟢 Do‘kon ochiq' : '🔴 Do‘kon yopiq' ?></span>
-      <form method="post" style="margin:0">
-        <?= csrf_field() ?><input type="hidden" name="action" value="shop_toggle">
-        <button class="btn-sm <?= shop_is_open() ? 'btn-del' : 'btn-edit' ?>" type="submit"><?= shop_is_open() ? 'Do‘konni YOPISH' : 'Do‘konni OCHISH' ?></button>
-      </form>
-      <span class="hint">Avtomatik jadval: <?= e(SHOP_ORDER_OPEN) ?>–<?= e(SHOP_ORDER_CLOSE) ?> (bundan tashqari vaqtda ham yopiq)</span>
+    <form method="post" style="margin:0">
+      <?= csrf_field() ?><input type="hidden" name="action" value="shop_toggle">
+      <button class="btn-sm <?= shop_is_open() ? 'btn-del' : 'btn-edit' ?>" type="submit"><?= shop_is_open() ? 'Do‘konni YOPISH' : 'Do‘konni OCHISH' ?></button>
+    </form>
+    <span class="hint">Avtomatik jadval: <?= e(SHOP_ORDER_OPEN) ?>–<?= e(SHOP_ORDER_CLOSE) ?> (bundan tashqari vaqtda ham yopiq)</span>
     </p>
     <?php if ($flash): ?><div class="flash"><?= e($flash) ?></div><?php endif; ?>
     <div class="table-wrap">

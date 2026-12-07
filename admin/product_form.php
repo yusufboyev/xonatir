@@ -37,7 +37,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $is_active = isset($_POST['is_active']) ? 1 : 0;
     $featured = isset($_POST['featured']) ? 1 : 0;
     $color = isset($_POST['use_color']) ? trim((string)($_POST['color'] ?? '')) : '';
-    if ($color !== '' && !preg_match('/^#[0-9a-fA-F]{6}$/', $color)) { $color = ''; }
+    if ($color !== '' && !preg_match('/^#[0-9a-fA-F]{6}$/', $color)) {
+        $color = '';
+    }
     $image = (string)($product['image'] ?? '');
 
     if ($name === '') $errors[] = 'Mahsulot nomi kiritilmagan';
@@ -100,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title><?= $id > 0 ? 'Mahsulotni tahrirlash' : 'Yangi mahsulot' ?></title>
     <link rel="stylesheet" href="../assets/style.css">
     <link rel="stylesheet" href="../assets/theme.css?v=2">
-<link rel="stylesheet" href="../assets/admin-color-fix.css">
+    <link rel="stylesheet" href="../assets/admin-color-fix.css">
 </head>
 
 <body class="admin-body">
@@ -123,7 +125,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
             if (!$rows) {
-                foreach ([3, 5, 10, 15, 20, 30] as $d) { $rows[] = [$d, '']; }
+                foreach ([3, 5, 10, 15, 20, 30] as $d) {
+                    $rows[] = [$d, ''];
+                }
             }
             $categoryOptions = ['Ayollar uchun', 'Erkaklar uchun', 'Unisex', 'Mashinalar uchun'];
             foreach (products_all() as $existingProduct) {
@@ -145,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="permlrow"><input type="text" inputmode="numeric" id="perml" placeholder="1 ml narxi (so'm)"><button type="button" class="btn btn-outline" id="calc">Hisoblash</button></div>
                 <div id="sizeRows">
                     <?php foreach ($rows as $r): ?>
-                    <div class="size-row"><input type="text" inputmode="numeric" name="ml[]" value="<?= e($r[0]) ?>" placeholder="ml"><span>ml</span><input type="text" inputmode="numeric" name="sp[]" value="<?= e($r[1]) ?>" placeholder="narx (so'm)"><button type="button" class="rm" aria-label="Qatorni olib tashlash">✕</button></div>
+                        <div class="size-row"><input type="text" inputmode="numeric" name="ml[]" value="<?= e($r[0]) ?>" placeholder="ml"><span>ml</span><input type="text" inputmode="numeric" name="sp[]" value="<?= e($r[1]) ?>" placeholder="narx (so'm)"><button type="button" class="rm" aria-label="Qatorni olib tashlash">✕</button></div>
                     <?php endforeach; ?>
                 </div>
                 <button type="button" class="btn btn-outline" id="addSize">+ Hajm qo‘shish</button>
@@ -153,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="form-group"><label for="c">Kategoriya</label>
                 <select id="c" name="category">
                     <?php foreach ($categoryOptions as $option): ?>
-                    <option value="<?= e($option) ?>" <?= $currentCategory === $option ? 'selected' : '' ?>><?= e($option) ?></option>
+                        <option value="<?= e($option) ?>" <?= $currentCategory === $option ? 'selected' : '' ?>><?= e($option) ?></option>
                     <?php endforeach; ?>
                     <option value="__new__" <?= !$hasCurrentCategory ? 'selected' : '' ?>>+ Yangi kategoriya qo‘shish</option>
                 </select>
@@ -176,27 +180,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="form-group"><label class="checkbox-row"><input type="checkbox" name="is_active" <?= !empty($product['is_active']) ? 'checked' : '' ?>> ✅ Saytda ko'rsatilsin (belgini olsangiz, mahsulot yashirinadi)</label></div>
             <div class="form-group"><label class="checkbox-row"><input type="checkbox" name="featured" <?= !empty($product['featured']) ? 'checked' : '' ?>> ⭐ Mashhur deb belgilash (bosh sahifada ko‘rsatiladi)</label></div>
             <div class="form-group">
-              <label class="checkbox-row"><input type="checkbox" id="uc" name="use_color" <?= !empty($product['color']) ? 'checked' : '' ?>> 🎨 3D flakon uchun maxsus rang tanlash</label>
-              <input type="color" id="col" name="color" value="<?= e($product['color'] ?? '' ?: '#caa45c') ?>" style="margin-top:8px;width:70px;height:40px;border:1px solid var(--border);border-radius:8px;background:none;cursor:pointer">
-              <div class="hint">Bu rang atir ichidagi suyuqlik, qopqoq va navbar aksent rangiga qo‘llanadi. Belgilamasangiz, kategoriya rangidan (ayol/erkak/unisex) foydalanadi.</div>
+                <label class="checkbox-row"><input type="checkbox" id="uc" name="use_color" <?= !empty($product['color']) ? 'checked' : '' ?>> 🎨 3D flakon uchun maxsus rang tanlash</label>
+                <input type="color" id="col" name="color" value="<?= e($product['color'] ?? '' ?: '#caa45c') ?>" style="margin-top:8px;width:70px;height:40px;border:1px solid var(--border);border-radius:8px;background:none;cursor:pointer">
+                <div class="hint">Bu rang atir ichidagi suyuqlik, qopqoq va navbar aksent rangiga qo‘llanadi. Belgilamasangiz, kategoriya rangidan (ayol/erkak/unisex) foydalanadi.</div>
             </div>
             <div class="form-actions"><button class="btn" type="submit">Saqlash</button><a class="btn btn-outline" href="dashboard.php">Bekor qilish</a></div>
         </form>
     </div>
     <script src="../assets/admin.js"></script>
     <script>
-      (function () {
-        var category = document.getElementById('c');
-        var newCategory = document.getElementById('new-category-wrap');
-        var newCategoryInput = document.getElementById('new-category');
-        function toggleNewCategory() {
-          var adding = category.value === '__new__';
-          newCategory.hidden = !adding;
-          newCategoryInput.required = adding;
-        }
-        category.addEventListener('change', toggleNewCategory);
-        toggleNewCategory();
-      })();
+        (function() {
+            var category = document.getElementById('c');
+            var newCategory = document.getElementById('new-category-wrap');
+            var newCategoryInput = document.getElementById('new-category');
+
+            function toggleNewCategory() {
+                var adding = category.value === '__new__';
+                newCategory.hidden = !adding;
+                newCategoryInput.required = adding;
+            }
+            category.addEventListener('change', toggleNewCategory);
+            toggleNewCategory();
+        })();
     </script>
     <script src="../assets/admin-notifications.js?v=3"></script>
     <script src="../assets/language.js?v=1"></script>

@@ -28,7 +28,7 @@
     enabled = localStorage.getItem(enabledKey) === '1';
     lastNotifiedId = Number(localStorage.getItem(notifiedKey)) || null;
     pendingOrderId = Number(localStorage.getItem(pendingKey)) || 0;
-  } catch (error) {}
+  } catch (error) { }
 
   function updateButton() {
     button.textContent = enabled
@@ -40,7 +40,7 @@
   function save(key, value) {
     try {
       localStorage.setItem(key, String(value));
-    } catch (error) {}
+    } catch (error) { }
   }
 
   function playTone() {
@@ -83,7 +83,7 @@
           testBeepPending = false;
           playTone();
         }
-      }).catch(function () {});
+      }).catch(function () { });
     } else {
       acknowledgePendingOrder();
       if (testBeepPending && !pendingOrderId) {

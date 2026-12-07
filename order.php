@@ -1,45 +1,60 @@
 <?php
 require_once __DIR__ . '/config/db.php';
-if (!orders_open()) { closed_page(); exit; }
+if (!orders_open()) {
+  closed_page();
+  exit;
+}
 function add_to_cart(string $spec, array &$c): void
 {
-    $parts = explode(':', $spec);
-    $id = (int)$parts[0];
-    $p = product_get($id);
-    if (!$p || empty($p['is_active'])) { return; }
-    $sizes = product_sizes($p);
-    $ml = isset($parts[1]) ? (int)$parts[1] : $sizes[0]['ml'];
-    $ok = false;
-    foreach ($sizes as $z) { if ($z['ml'] === $ml) { $ok = true; } }
-    if (!$ok) { $ml = $sizes[0]['ml']; }
-    $k = $id . ':' . $ml;
-    $c[$k] = min(20, ($c[$k] ?? 0) + 1);
+  $parts = explode(':', $spec);
+  $id = (int)$parts[0];
+  $p = product_get($id);
+  if (!$p || empty($p['is_active'])) {
+    return;
+  }
+  $sizes = product_sizes($p);
+  $ml = isset($parts[1]) ? (int)$parts[1] : $sizes[0]['ml'];
+  $ok = false;
+  foreach ($sizes as $z) {
+    if ($z['ml'] === $ml) {
+      $ok = true;
+    }
+  }
+  if (!$ok) {
+    $ml = $sizes[0]['ml'];
+  }
+  $k = $id . ':' . $ml;
+  $c[$k] = min(20, ($c[$k] ?? 0) + 1);
 }
 if (isset($_GET['add'])) {
-    $c = cart_get();
-    add_to_cart((int)$_GET['add'] . (isset($_GET['ml']) ? ':' . (int)$_GET['ml'] : ''), $c);
-    $_SESSION['cart'] = $c;
-    // Savatga qo'shilgach foydalanuvchi katalogda qoladi.
-    header('Location: menu.php');
-    exit;
+  $c = cart_get();
+  add_to_cart((int)$_GET['add'] . (isset($_GET['ml']) ? ':' . (int)$_GET['ml'] : ''), $c);
+  $_SESSION['cart'] = $c;
+  // Savatga qo'shilgach foydalanuvchi katalogda qoladi.
+  header('Location: menu.php');
+  exit;
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_check();
-    $c = [];
-    foreach ((array)($_POST['qty'] ?? []) as $k => $q) {
-        if (!preg_match('/^\d+:\d+$/', (string)$k)) { continue; }
-        $q = max(0, min(20, (int)$q));
-        if ($q > 0) { $c[(string)$k] = $q; }
+  csrf_check();
+  $c = [];
+  foreach ((array)($_POST['qty'] ?? []) as $k => $q) {
+    if (!preg_match('/^\d+:\d+$/', (string)$k)) {
+      continue;
     }
-    if (!empty($_POST['add'])) {
-        add_to_cart((string)$_POST['add'], $c);
-        $_SESSION['cart'] = $c;
-        header('Location: order.php');
-        exit;
+    $q = max(0, min(20, (int)$q));
+    if ($q > 0) {
+      $c[(string)$k] = $q;
     }
+  }
+  if (!empty($_POST['add'])) {
+    add_to_cart((string)$_POST['add'], $c);
     $_SESSION['cart'] = $c;
-    header('Location: ' . ($c ? 'checkout.php' : 'order.php?empty=1'));
+    header('Location: order.php');
     exit;
+  }
+  $_SESSION['cart'] = $c;
+  header('Location: ' . ($c ? 'checkout.php' : 'order.php?empty=1'));
+  exit;
 }
 $pageTitle = 'Buyurtma – ' . SHOP_NAME;
 $active = 'cart';
@@ -78,20 +93,25 @@ require __DIR__ . '/partials/header.php';
   </form>
 </div>
 <script>
-var inputs = document.querySelectorAll('.qty input');
-function calc() {
-  var t = 0;
-  inputs.forEach(function (i) { t += (+i.value || 0) * (+i.dataset.price); });
-  document.getElementById('tot').textContent = Math.round(t).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' soʻm';
-}
-document.querySelectorAll('.qty button').forEach(function (b) {
-  b.onclick = function () {
-    var i = b.parentNode.querySelector('input');
-    i.value = Math.max(0, Math.min(20, (+i.value || 0) + (+b.dataset.d)));
-    calc();
-  };
-});
-inputs.forEach(function (i) { i.oninput = calc; });
-calc();
+  var inputs = document.querySelectorAll('.qty input');
+
+  function calc() {
+    var t = 0;
+    inputs.forEach(function(i) {
+      t += (+i.value || 0) * (+i.dataset.price);
+    });
+    document.getElementById('tot').textContent = Math.round(t).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' soʻm';
+  }
+  document.querySelectorAll('.qty button').forEach(function(b) {
+    b.onclick = function() {
+      var i = b.parentNode.querySelector('input');
+      i.value = Math.max(0, Math.min(20, (+i.value || 0) + (+b.dataset.d)));
+      calc();
+    };
+  });
+  inputs.forEach(function(i) {
+    i.oninput = calc;
+  });
+  calc();
 </script>
 <?php require __DIR__ . '/partials/footer.php'; ?>

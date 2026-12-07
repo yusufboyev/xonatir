@@ -1,81 +1,426 @@
 /* ===== Xon Atir mavzusi: tungi ko'k, oq va oltin ===== */
-:root{--navy:#0b1c38;--bg:#0b1c38;--bg2:#081832;--card:#102a4a;--orange:#caa45c;--yellow:#f3ead9;--cream:#f5f3ee;--muted:#9fb0c9;--border:#1d3150;
- --fire:linear-gradient(90deg,#8a6a24,#caa45c,#f0d998,#caa45c,#8a6a24)}
-body,body.admin-body{background:var(--bg)}
-.site-header,.admin-header{background:var(--bg)}
-.login-wrap{background:radial-gradient(ellipse at top,rgba(202,164,92,.1),transparent 60%)}
-.admin-table tbody tr:hover td{background:rgba(202,164,92,.06)}
-.hero2{background:var(--bg)}
-.hero2::after{background:none;animation:none}
-h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.3px}
-.logo{display:flex;align-items:center}
-.logo-img{height:46px;width:auto;display:block}
-@keyframes fireflow{to{background-position:200% 0}}
-.btn{background:var(--fire);background-size:200% 100%;animation:fireflow 5s linear infinite;color:var(--navy);font-weight:700}
-.btn:hover{box-shadow:0 12px 30px rgba(202,164,92,.45)}
-.btn-outline{background:transparent;animation:none;border-color:var(--cream);color:var(--cream)}
-.btn-outline:hover{background:var(--cream);color:var(--bg)}
-.hero2 h1 span,.section-title span{background:linear-gradient(90deg,#caa45c,#fff,#caa45c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:fireflow 5s linear infinite}
-.checkbox-row input{width:22px;height:22px;accent-color:var(--orange)}
-.size-row{display:flex;gap:8px;margin-bottom:8px}
-.size-row input{flex:1;min-width:0}
-.size-row{align-items:center}
-.size-row input:first-of-type{flex:0 0 90px}
-.size-row span{color:var(--muted)}
-.size-row .rm{flex:0 0 36px;height:36px;background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;cursor:pointer}
-.size-row .rm:hover{border-color:var(--orange);color:var(--orange)}
-.permlrow{display:flex;gap:8px;margin:8px 0 12px}
-.permlrow input{max-width:220px}
-.shop-pill{padding:8px 18px;border-radius:999px;font-weight:800;font-size:.9rem;display:inline-block}
-.shop-pill.open{background:rgba(46,160,67,.16);color:#2ecc55}
-.shop-pill.closed{background:rgba(215,18,28,.14);color:#ff6a6a}
+:root {
+  --navy: #0b1c38;
+  --bg: #0b1c38;
+  --bg2: #081832;
+  --card: #102a4a;
+  --orange: #caa45c;
+  --yellow: #f3ead9;
+  --cream: #f5f3ee;
+  --muted: #9fb0c9;
+  --border: #1d3150;
+  --fire: linear-gradient(90deg, #8a6a24, #caa45c, #f0d998, #caa45c, #8a6a24)
+}
+
+body,
+body.admin-body {
+  background: var(--bg)
+}
+
+.site-header,
+.admin-header {
+  background: var(--bg)
+}
+
+.login-wrap {
+  background: radial-gradient(ellipse at top, rgba(202, 164, 92, .1), transparent 60%)
+}
+
+.admin-table tbody tr:hover td {
+  background: rgba(202, 164, 92, .06)
+}
+
+.hero2 {
+  background: var(--bg)
+}
+
+.hero2::after {
+  background: none;
+  animation: none
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: .3px
+}
+
+.logo {
+  display: flex;
+  align-items: center
+}
+
+.logo-img {
+  height: 46px;
+  width: auto;
+  display: block
+}
+
+@keyframes fireflow {
+  to {
+    background-position: 200% 0
+  }
+}
+
+.btn {
+  background: var(--fire);
+  background-size: 200% 100%;
+  animation: fireflow 5s linear infinite;
+  color: var(--navy);
+  font-weight: 700
+}
+
+.btn:hover {
+  box-shadow: 0 12px 30px rgba(202, 164, 92, .45)
+}
+
+.btn-outline {
+  background: transparent;
+  animation: none;
+  border-color: var(--cream);
+  color: var(--cream)
+}
+
+.btn-outline:hover {
+  background: var(--cream);
+  color: var(--bg)
+}
+
+.hero2 h1 span,
+.section-title span {
+  background: linear-gradient(90deg, #caa45c, #fff, #caa45c);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: fireflow 5s linear infinite
+}
+
+.checkbox-row input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--orange)
+}
+
+.size-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px
+}
+
+.size-row input {
+  flex: 1;
+  min-width: 0
+}
+
+.size-row {
+  align-items: center
+}
+
+.size-row input:first-of-type {
+  flex: 0 0 90px
+}
+
+.size-row span {
+  color: var(--muted)
+}
+
+.size-row .rm {
+  flex: 0 0 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  cursor: pointer
+}
+
+.size-row .rm:hover {
+  border-color: var(--orange);
+  color: var(--orange)
+}
+
+.permlrow {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 12px
+}
+
+.permlrow input {
+  max-width: 220px
+}
+
+.shop-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .9rem;
+  display: inline-block
+}
+
+.shop-pill.open {
+  background: rgba(46, 160, 67, .16);
+  color: #2ecc55
+}
+
+.shop-pill.closed {
+  background: rgba(215, 18, 28, .14);
+  color: #ff6a6a
+}
 
 /* ===== Mobil admin panel (telefon) ===== */
-@media (max-width:760px){
-  html,body.admin-body{overflow-x:hidden}
-  body.admin-body{-webkit-text-size-adjust:100%}
-  .admin-container{width:100%;box-sizing:border-box;padding:16px 12px 92px}
-  .admin-header .nav{flex-wrap:wrap;align-items:flex-start;gap:8px;padding:11px 12px}
-  .admin-header .nav>div{display:flex;flex-wrap:wrap;gap:6px;width:100%}
-  .admin-header .nav .logo{font-size:1.12rem;flex:1 1 auto;min-width:0}
-  .admin-header .nav .logo img{max-height:36px;width:auto}
-  .admin-header .nav .admin-badge{display:block;width:100%;font-size:.82rem}
-  .admin-header .nav .btn-logout{padding:7px 10px;font-size:.8rem;line-height:1.2;border-radius:999px;white-space:normal}
-  .admin-header .language-picker{margin-left:0!important;width:100%}
-  .admin-header .language-toggle{min-width:0!important;padding:7px 10px!important}
-  .admin-header .language-options{min-width:0!important;right:auto!important;left:0!important}
-  .admin-top{flex-direction:column;align-items:stretch;gap:10px}
-  .admin-top h1{font-size:1.3rem}
-  .admin-top>.btn,.admin-top a.btn{width:100%;text-align:center;padding:12px 14px}
-  .shop-state,.shop-state[style]{display:flex!important;flex-wrap:wrap;width:100%;gap:8px}
-  .shop-state form{display:inline-block!important;margin:0}
-  .shop-pill{white-space:normal;padding:8px 12px;font-size:.85rem}
-  .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .admin-table{min-width:620px}
-  .admin-table th,.admin-table td{padding:10px 8px;font-size:.82rem;letter-spacing:0;white-space:normal;vertical-align:top}
-  .admin-table .thumb{width:44px;height:44px;object-fit:cover}
-  .actions{flex-wrap:wrap;gap:6px}
-  .actions form{display:inline-block;margin:0}
-  .btn-sm{padding:8px 10px;font-size:.8rem;white-space:normal}
-  .form-card{padding:18px 14px!important;max-width:100%!important;box-sizing:border-box}
-  .form-actions{flex-direction:column;align-items:stretch}
-  .form-actions .btn,.form-actions a.btn{width:100%;text-align:center;padding:12px 14px}
-  .form-row,.form-grid{grid-template-columns:1fr!important}
-  .permlrow{flex-wrap:wrap!important}
-  .permlrow input{max-width:100%!important;flex:1 1 100px;min-width:0}
-  .size-row{flex-wrap:wrap}
-  .size-row input:first-of-type{flex:1 1 70px!important}
-  .size-row .rm{flex:0 0 36px!important}
-  .checkbox-row{align-items:flex-start;flex-wrap:wrap}
-  .checkbox-row input{width:20px!important;height:20px!important;flex:0 0 20px}
-  .login-wrap{padding:24px 12px!important;align-items:flex-start!important}
-  .login-card{width:100%!important;max-width:100%!important;box-sizing:border-box;padding:24px 18px!important}
-  .hint{display:block;word-break:break-word}
-  #snd{max-width:calc(100vw - 20px)!important;right:10px!important;bottom:10px!important;padding:9px 11px!important;font-size:.75rem!important;white-space:normal!important}
+@media (max-width:760px) {
+
+  html,
+  body.admin-body {
+    overflow-x: hidden
+  }
+
+  body.admin-body {
+    -webkit-text-size-adjust: 100%
+  }
+
+  .admin-container {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 12px 92px
+  }
+
+  .admin-header .nav {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 11px 12px
+  }
+
+  .admin-header .nav>div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%
+  }
+
+  .admin-header .nav .logo {
+    font-size: 1.12rem;
+    flex: 1 1 auto;
+    min-width: 0
+  }
+
+  .admin-header .nav .logo img {
+    max-height: 36px;
+    width: auto
+  }
+
+  .admin-header .nav .admin-badge {
+    display: block;
+    width: 100%;
+    font-size: .82rem
+  }
+
+  .admin-header .nav .btn-logout {
+    padding: 7px 10px;
+    font-size: .8rem;
+    line-height: 1.2;
+    border-radius: 999px;
+    white-space: normal
+  }
+
+  .admin-header .language-picker {
+    margin-left: 0 !important;
+    width: 100%
+  }
+
+  .admin-header .language-toggle {
+    min-width: 0 !important;
+    padding: 7px 10px !important
+  }
+
+  .admin-header .language-options {
+    min-width: 0 !important;
+    right: auto !important;
+    left: 0 !important
+  }
+
+  .admin-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px
+  }
+
+  .admin-top h1 {
+    font-size: 1.3rem
+  }
+
+  .admin-top>.btn,
+  .admin-top a.btn {
+    width: 100%;
+    text-align: center;
+    padding: 12px 14px
+  }
+
+  .shop-state,
+  .shop-state[style] {
+    display: flex !important;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px
+  }
+
+  .shop-state form {
+    display: inline-block !important;
+    margin: 0
+  }
+
+  .shop-pill {
+    white-space: normal;
+    padding: 8px 12px;
+    font-size: .85rem
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch
+  }
+
+  .admin-table {
+    min-width: 620px
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 10px 8px;
+    font-size: .82rem;
+    letter-spacing: 0;
+    white-space: normal;
+    vertical-align: top
+  }
+
+  .admin-table .thumb {
+    width: 44px;
+    height: 44px;
+    object-fit: cover
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    gap: 6px
+  }
+
+  .actions form {
+    display: inline-block;
+    margin: 0
+  }
+
+  .btn-sm {
+    padding: 8px 10px;
+    font-size: .8rem;
+    white-space: normal
+  }
+
+  .form-card {
+    padding: 18px 14px !important;
+    max-width: 100% !important;
+    box-sizing: border-box
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch
+  }
+
+  .form-actions .btn,
+  .form-actions a.btn {
+    width: 100%;
+    text-align: center;
+    padding: 12px 14px
+  }
+
+  .form-row,
+  .form-grid {
+    grid-template-columns: 1fr !important
+  }
+
+  .permlrow {
+    flex-wrap: wrap !important
+  }
+
+  .permlrow input {
+    max-width: 100% !important;
+    flex: 1 1 100px;
+    min-width: 0
+  }
+
+  .size-row {
+    flex-wrap: wrap
+  }
+
+  .size-row input:first-of-type {
+    flex: 1 1 70px !important
+  }
+
+  .size-row .rm {
+    flex: 0 0 36px !important
+  }
+
+  .checkbox-row {
+    align-items: flex-start;
+    flex-wrap: wrap
+  }
+
+  .checkbox-row input {
+    width: 20px !important;
+    height: 20px !important;
+    flex: 0 0 20px
+  }
+
+  .login-wrap {
+    padding: 24px 12px !important;
+    align-items: flex-start !important
+  }
+
+  .login-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    padding: 24px 18px !important
+  }
+
+  .hint {
+    display: block;
+    word-break: break-word
+  }
+
+  #snd {
+    max-width: calc(100vw - 20px) !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    padding: 9px 11px !important;
+    font-size: .75rem !important;
+    white-space: normal !important
+  }
 }
-@media (max-width:420px){
-  .admin-container{padding:14px 10px 92px}
-  .admin-header .nav .btn-logout{padding:6px 8px;font-size:.76rem}
-  .admin-table{min-width:560px}
-  .admin-table th,.admin-table td{padding:8px 6px;font-size:.78rem}
+
+@media (max-width:420px) {
+  .admin-container {
+    padding: 14px 10px 92px
+  }
+
+  .admin-header .nav .btn-logout {
+    padding: 6px 8px;
+    font-size: .76rem
+  }
+
+  .admin-table {
+    min-width: 560px
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 8px 6px;
+    font-size: .78rem
+  }
 }

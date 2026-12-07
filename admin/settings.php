@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Bosh sahifa rasmi</title>
     <link rel="stylesheet" href="../assets/style.css">
     <link rel="stylesheet" href="../assets/theme.css?v=2">
-<link rel="stylesheet" href="../assets/admin-color-fix.css">
+    <link rel="stylesheet" href="../assets/admin-color-fix.css">
 </head>
 
 <body class="admin-body">
@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="admin-container">
         <form class="form-card" method="post" enctype="multipart/form-data">
             <h1>Bosh sahifa rasmi</h1>
-    <p class="hint" style="margin-bottom:12px">Rasm yuklamasangiz, bosh sahifada eng mashhur atirlar <b>interaktiv 3D ko‘rinishda</b> chiqadi — uni sichqoncha/barmoq bilan aylantirish mumkin. Rasm yuklasangiz, shu 3D o‘rniga o‘sha rasm chiqadi.</p>
+            <p class="hint" style="margin-bottom:12px">Rasm yuklamasangiz, bosh sahifada eng mashhur atirlar <b>interaktiv 3D ko‘rinishda</b> chiqadi — uni sichqoncha/barmoq bilan aylantirish mumkin. Rasm yuklasangiz, shu 3D o‘rniga o‘sha rasm chiqadi.</p>
             <?php if ($errors): ?><div class="error-box"><?php foreach ($errors as $er): ?><div><?= e($er) ?></div><?php endforeach; ?></div><?php endif; ?>
             <?php if ($msg): ?><div class="flash"><?= e($msg) ?></div><?php endif; ?>
             <?= csrf_field() ?>

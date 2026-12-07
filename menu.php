@@ -3,17 +3,19 @@ require_once __DIR__ . '/config/db.php';
 $pageTitle = 'Katalog – ' . SHOP_NAME;
 $active = 'menu';
 $byCat = [];
-foreach (products_all(true) as $p) { $byCat[$p['category']][] = $p; }
+foreach (products_all(true) as $p) {
+  $byCat[$p['category']][] = $p;
+}
 $heroData = hero_picks_data(array_slice(products_all(true), 0, 1));
 
 // Tartib: Erkaklar, Ayollar, keyin qolgan kategoriyalar.
 $catRank = static function (string $cat): int {
-    if (stripos($cat, 'erkak') !== false) return 0;
-    if (stripos($cat, 'ayol') !== false) return 1;
-    return 2;
+  if (stripos($cat, 'erkak') !== false) return 0;
+  if (stripos($cat, 'ayol') !== false) return 1;
+  return 2;
 };
 uksort($byCat, static function (string $a, string $b) use ($catRank): int {
-    return [$catRank($a), strtolower($a)] <=> [$catRank($b), strtolower($b)];
+  return [$catRank($a), strtolower($a)] <=> [$catRank($b), strtolower($b)];
 });
 
 require __DIR__ . '/partials/header.php';
@@ -42,7 +44,9 @@ require __DIR__ . '/partials/header.php';
       <div class="cat-block" data-cat="<?= e($cat) ?>">
         <h3 class="cat-title"><?= e($cat) ?></h3>
         <div class="grid<?= count($items) === 1 ? ' single' : '' ?>">
-          <?php foreach ($items as $p) { include __DIR__ . '/partials/card.php'; } ?>
+          <?php foreach ($items as $p) {
+            include __DIR__ . '/partials/card.php';
+          } ?>
         </div>
       </div>
     <?php endforeach; ?>
@@ -50,6 +54,8 @@ require __DIR__ . '/partials/header.php';
   </div>
 </section>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
-<script type="application/json" id="heroPicksData"><?= json_encode($heroData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+<script type="application/json" id="heroPicksData">
+  <?= json_encode($heroData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+</script>
 <script type="module" src="assets/hero3d.js?v=20261204j"></script>
 <?php require __DIR__ . '/partials/footer.php'; ?>
