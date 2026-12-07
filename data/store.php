@@ -2167,11 +2167,31 @@
             "brand": "",
             "name": "Giovanny Premium",
             "description": "Giovanny Premium — 220 000 so‘m (dona).",
-            "price": 220000,
+            "price": 3000,
             "sizes": [
                 {
-                    "ml": 0,
-                    "price": 220000
+                    "ml": 3,
+                    "price": 3000
+                },
+                {
+                    "ml": 5,
+                    "price": 5000
+                },
+                {
+                    "ml": 10,
+                    "price": 10000
+                },
+                {
+                    "ml": 15,
+                    "price": 15000
+                },
+                {
+                    "ml": 20,
+                    "price": 20000
+                },
+                {
+                    "ml": 30,
+                    "price": 30000
                 }
             ],
             "category": "Mashinalar uchun",
@@ -2182,8 +2202,8 @@
                 "heart": [],
                 "base": []
             },
-            "featured": 0,
-            "color": "",
+            "featured": 1,
+            "color": "#fb3909",
             "stock": 1
         },
         {
@@ -5486,8 +5506,8 @@
                 "heart": [],
                 "base": []
             },
-            "featured": 0,
-            "color": "",
+            "featured": 1,
+            "color": "#11ff00",
             "stock": 1
         },
         {
@@ -5838,8 +5858,8 @@
                 "heart": [],
                 "base": []
             },
-            "featured": 0,
-            "color": "",
+            "featured": 1,
+            "color": "#caa45c",
             "stock": 1
         },
         {
@@ -5926,8 +5946,8 @@
                 "heart": [],
                 "base": []
             },
-            "featured": 0,
-            "color": "",
+            "featured": 1,
+            "color": "#08fd39",
             "stock": 1
         },
         {
